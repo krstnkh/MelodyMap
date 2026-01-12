@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Войти | MelodyMap</title>
+
+    <!-- Подключаем внешний CSS -->
+    <link rel="stylesheet" href="css/form.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <div class="wrapper">
+        <form id="loginForm">
+            <h1>Вход</h1>
+            
+            <!-- Кнопка "На главную" -->
+            <div class="home-link">
+                <a href="index.html" class="btn-home">
+                    <i class="fas fa-home"></i> На главную
+                </a>
+            </div>
+            
+            <div class="input-box">
+                <input type="text" placeholder="Имя пользователя" required id="username">
+                <i class="fas fa-user"></i>
+            </div>
+            
+            <div class="input-box">
+                <input type="password" placeholder="Пароль" required id="password">
+                <i class="fas fa-lock"></i>
+            </div>
+
+            <div class="remember-forgot">
+                <label>
+                    <input type="checkbox" id="rememberCheckbox">
+                    Запомнить пароль
+                </label>
+                <a href="#" id="forgotPassword">Забыл пароль</a>
+            </div>
+
+            <button type="submit" class="btn" id="loginBtn">Войти</button>
+
+            <div class="register-link">
+                <p>Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Функция для показа уведомлений
+        function showNotification(message, type = 'error') {
+            const oldNotification = document.querySelector('.notification');
+            if (oldNotification) oldNotification.remove();
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            
+            let icon = 'fa-exclamation-circle';
+            if (type === 'success') icon = 'fa-check-circle';
+            if (type === 'warning') icon = 'fa-exclamation-triangle';
+            
+            notification.innerHTML = `
+                <i class="fas ${icon}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+        
+        // Функция для успешного входа
+     function handleLoginSuccess(username) {
+    // Проверяем, есть ли у пользователя сохраненные жанры
+    const savedGenres = JSON.parse(localStorage.getItem('userFavoriteGenres') || '[]');
+    const favoriteGenres = savedGenres.length > 0 ? 
+                          savedGenres.map(g => g.name) : 
+                          ['Поп', 'Рок', 'Хип-Хоп'];
+    
+    // Сохраняем пользователя в localStorage
+    const userData = {
+        name: username,
+        username: username,
+        email: username + "@example.com",
+        favoriteGenres: favoriteGenres, // Добавляем жанры
+        isLoggedIn: true,
+        createdAt: new Date().toISOString(),
+        rememberMe: document.getElementById('rememberCheckbox').checked
+    };
+    
+    localStorage.setItem('melodymap_user', JSON.stringify(userData));
+    
+    // Добавляем в общий список пользователей
+    const existingUsers = JSON.parse(localStorage.getItem('melodymap_users') || '[]');
+    const userExists = existingUsers.some(user => user.username === username);
+    
+    if (!userExists) {
+        existingUsers.push(userData);
+        localStorage.setItem('melodymap_users', JSON.stringify(existingUsers));
+    }
+    
+    // Показываем уведомление
+    showNotification(`Добро пожаловать, ${username}!`, 'success');
+    
+    // Переходим через 1.5 секунды
+    setTimeout(() => {
+        window.location.href = 'music.html';
+    }, 1500);
+}
+        
+        // Обработчик формы
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('loginForm');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const loginBtn = document.getElementById('loginBtn');
+            const forgotPasswordLink = document.getElementById('forgotPassword');
+            
+            // Валидация формы
+            function validateLogin() {
+                const username = usernameInput.value.trim();
+                const password = passwordInput.value;
+                
+                // Сбрасываем стили ошибок
+                usernameInput.classList.remove('error');
+                passwordInput.classList.remove('error');
+                
+                let isValid = true;
+                
+                // Проверка имени пользователя
+                if (!username) {
+                    usernameInput.classList.add('error');
+                    showNotification('Введите имя пользователя', 'error');
+                    isValid = false;
+                }
+                
+                // Проверка пароля
+                if (!password) {
+                    passwordInput.classList.add('error');
+                    showNotification('Введите пароль', 'error');
+                    isValid = false;
+                }
+                
+                return isValid;
+            }
+            
+            // Обработчик отправки формы
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (!validateLogin()) {
+                    return;
+                }
+                
+                const username = usernameInput.value.trim();
+                
+                // Для демо - просто авторизуем любого пользователя
+                handleLoginSuccess(username);
+            });
+            
+            // Кнопка "Забыл пароль"
+            forgotPasswordLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                showNotification('Функция восстановления пароля в разработке', 'warning');
+            });
+            
+            // Сброс стилей ошибок при вводе
+            usernameInput.addEventListener('input', function() {
+                this.classList.remove('error');
+            });
+            
+            passwordInput.addEventListener('input', function() {
+                this.classList.remove('error');
+            });
+            
+            // Вход по Enter
+            document.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    form.dispatchEvent(new Event('submit'));
+                }
+            });
+            
+            // Проверяем сохраненные данные
+            const savedUser = JSON.parse(localStorage.getItem('melodymap_user') || 'null');
+            if (savedUser && savedUser.rememberMe) {
+                usernameInput.value = savedUser.username || '';
+                // Автоматически заполняем пароль только если запомнен (не делаем для безопасности)
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MelodyMap | Изучай музыку осознанно</title>
+    <meta name="description" content="Интерактивная платформа для изучения музыкальных жанров. История, плейлисты, конкурсы и сообщество меломанов.">
+    <meta name="keywords" content="музыка, жанры, история музыки, плейлисты, конкурсы, обучение, поп, рок, хип-хоп">
+    
+    <!-- Стили -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Иконка сайта -->
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="/" class="logo">
+                    <i class="fas fa-music"></i>
+                    <span>MelodyMap</span>
+                </a>
+                
+                <div class="nav-menu">
+                    <a href="#genres" class="nav-link">Жанры</a>
+                    <a href="#features" class="nav-link">Возможности</a>
+                    <a href="#about" class="nav-link">О проекте</a>
+                    <a href="login.html" class="nav-link btn-register">Войти</a>
+                </div>
+                
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Герой-секция -->
+     <!-- Герой-секция -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Исследуй музыку. <br>
+                    <span class="highlight">Понимай жанры.</span> <br>
+                    Создавай историю.
+                </h1>
+                <p class="hero-subtitle">
+                    Интерактивная платформа для изучения 14+ музыкальных направлений. 
+                    От классики до K-Pop — погрузись в мир звуков с нами.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#genres" class="btn btn-primary">
+                        <i class="fas fa-play-circle"></i> Начать изучение
+                    </a>
+                    <a href="/demo" class="btn btn-secondary">
+                        <i class="fas fa-eye"></i> Попробовать демо
+                    </a>
+                 </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="music-visualizer" id="visualizer">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+    </div>
+        
+        <!-- Волнообразный разделитель -->
+        <div class="wave-divider">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" fill="#8860D0"></path>
+                <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35,6.36,119.13-6.29C750.77,62,822.87,53.55,892.73,53.55c59.18,0,118.29,11.71,177.27,20.71V0Z" opacity=".5" fill="#8860D0"></path>
+                <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="#8860D0"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Секция жанров -->
+    <section class="section genres-section" id="genres">
+        <div class="container">
+            <div class="section-header">
+                <h2>Исследуй музыкальные жанры</h2>
+                <p>14 направлений с историей, примерами и интерактивным контентом</p>
+            </div>
+            
+            <div class="genres-grid" id="genresContainer">
+                <!-- Жанры будут загружены через JavaScript -->
+            </div>
+            
+            <div class="section-footer">
+                <a href="/genres" class="btn btn-outline">
+                    <i class="fas fa-list"></i> Все жанры
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция возможностей -->
+    <section class="section features-section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Возможности платформы</h2>
+                <p>Всё, что нужно для погружения в мир музыки</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Изучение</h3>
+                    <p>Изучайте не только музыку, но и культурный фон, историю и влияние каждого направления. Станьте экспертом!</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                    <h3>Плейлисты</h3>
+                    <p>Создавайте плейлисты, открывайте новые треки создавай, изучайте подборки, редактируйте и делитесь ими</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Конкурсы и бонусы</h3>
+                    <p>Участвуйте в музыкальных баттлах, зарабатывайте достижения, открывайте эксклюзивный контент</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О проекте -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>О проекте</h2>
+                <p>Почему мы создали эту платформу</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Наша миссия</h3>
+                    <p>Сделать изучение музыки доступным, интерактивным и увлекательным для каждого. Мы верим, что понимание музыкальных жанров — это ключ к более глубокому восприятию культуры и искусства.</p>
+                    
+                    <h3>Для кого этот проект?</h3>
+                    <ul class="about-list">
+                        <li><i class="fas fa-check-circle"></i> Для начинающих, кто хочет разобраться в многообразии музыки</li>
+                        <li><i class="fas fa-check-circle"></i> Для опытных меломанов, желающих углубить знания</li>
+                        <li><i class="fas fa-check-circle"></i> Для студентов и преподавателей музыки</li>
+                        <li><i class="fas fa-check-circle"></i> Для всех, кто хочет стать осознанным слушателем</li>
+                    </ul>
+                </div>
+                
+                <div class="about-stats">
+                    <div class="stat">
+                        <span class="stat-number">14</span>
+                        <span class="stat-label">музыкальных жанров</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">часов контента</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">доступность</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA секция -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Готов стать музыкальным экспертом?</h2>
+                <p>Присоединяйся к сообществу меломанов прямо сейчас</p>
+                <div class="cta-buttons">
+                    <a href="/register" class="btn btn-primary btn-large">
+                        <i class="fas fa-user-plus"></i> Зарегистрироваться бесплатно
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="/" class="logo">
+                        <i class="fas fa-music"></i>
+                        <span>MelodyMap</span>
+                    </a>
+                    <p>Изучай музыку осознанно © 2026</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Платформа</h4>
+                        <a href="#genres">Жанры</a>
+                        <a href="#features">Возможности</a>
+                        <a href="#about">О проекте</a>
+                        <a href="/community">Сообщество</a>
+                    </div>
+                    
+                    <div class="link-group">
+                        <h4>Поддержка</h4>
+                        <a href="/contact">Контакты</a>
+                        <a href="/help">Помощь</a>
+                        <a href="/faq">FAQ</a>
+                        <a href="/accessibility">Доступность</a>
+                    </div>
+                    
+                    <div class="link-group">
+                        <h4>Правовая информация</h4>
+                        <a href="/privacy">Конфиденциальность</a>
+                        <a href="/terms">Условия</a>
+                        <a href="/cookies">Cookies</a>
+                        <a href="/license">Лицензия</a>
+                    </div>
+                </div>
+                
+                <div class="footer-social">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" title="ВКонтакте">
+                            <i class="fab fa-vk"></i>
+                        </a>
+                        <a href="#" class="social-icon" title="Telegram">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="social-icon" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-icon" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2026 MelodyMap Explorer. Все права защищены.</p>
+                <p class="accessibility-note">
+                    <i class="fas fa-universal-access"></i> Для слабослышащих: все видео сопровождаются сурдопереводом
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Подключение JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

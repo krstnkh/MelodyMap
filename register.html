@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация | MelodyMap</title>
+
+    <link rel="stylesheet" href="css/register.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Стили для всплывающих окошек */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background-color: #ff6b6b;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            z-index: 1000;
+            opacity: 0;
+            animation: slideIn 3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 400px;
+        }
+        
+        .notification.success {
+            background-color: #4CAF50;
+        }
+        
+        .notification.warning {
+            background-color: #ff9800;
+        }
+        
+        .notification i {
+            font-size: 18px;
+        }
+        
+        @keyframes slideIn {
+            0% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+            10% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            90% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <form id="registerForm">
+            <h1>Создать аккаунт</h1>
+            
+            <!-- Кнопка "На главную" -->
+            <div class="home-link">
+                <a href="index.html" class="btn-home">
+                    <i class="fas fa-home"></i> На главную
+                </a>
+            </div>
+
+            <div class="input-box">
+                <input type="text" placeholder="Имя пользователя" required id="username">
+                <i class="fas fa-user"></i>
+            </div>
+            
+            <div class="input-box">
+                <input type="email" placeholder="Электронная почта" required id="email">
+                <i class="fas fa-envelope"></i>
+            </div>
+            
+            <div class="input-box">
+                <input type="password" placeholder="Пароль" required id="password">
+                <i class="fas fa-lock"></i>
+            </div>
+            
+            <div class="input-box">
+                <input type="password" placeholder="Подтвердите пароль" required id="confirmPassword">
+                <i class="fas fa-lock"></i>
+            </div>
+
+            <div class="terms">
+                <label>
+                    <input type="checkbox" required id="termsCheckbox">
+                   <p>Я согласен с условиями <a href="https://policies.google.com/privacy">политикой конфиденциальности</a></p> 
+                </label>
+            </div>
+
+            <!-- Кнопка "Далее" -->
+            <button type="button" class="btn" onclick="validateForm()">
+                Далее <i class="fas fa-arrow-right"></i>
+            </button>
+
+            <div class="login-link">
+                <p>Уже есть аккаунт? <a href="login.html">Войти</a></p>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        // Функция для показа всплывающего окошка
+        function showNotification(message, type = 'error') {
+            // Удаляем старое уведомление если есть
+            const oldNotification = document.querySelector('.notification');
+            if (oldNotification) oldNotification.remove();
+            
+            // Создаем новое уведомление
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            
+            // Выбираем иконку в зависимости от типа
+            let icon = 'fa-exclamation-circle';
+            if (type === 'success') icon = 'fa-check-circle';
+            if (type === 'warning') icon = 'fa-exclamation-triangle';
+            
+            notification.innerHTML = `
+                <i class="fas ${icon}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Удаляем уведомление через 3 секунды
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+        
+        function validateForm() {
+            // Получаем значения
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const checkbox = document.getElementById('termsCheckbox');
+            
+            // Сбрасываем красные рамки
+            document.querySelectorAll('.input-box input').forEach(input => {
+                input.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+            });
+            
+            let isValid = true;
+            
+            // Проверка имени пользователя
+            if (!username) {
+                document.getElementById('username').style.borderColor = '#ff6b6b';
+                isValid = false;
+            }
+            
+            // Проверка email (только английские буквы в локальной части)
+            if (!email) {
+                document.getElementById('email').style.borderColor = '#ff6b6b';
+                isValid = false;
+            } else if (!isValidEmail(email)) {
+                showNotification('Email должен содержать только английские буквы, цифры и символы @.-_ до знака @', 'warning');
+                document.getElementById('email').style.borderColor = '#ff6b6b';
+                return false;
+            }
+            
+            // Проверка пароля
+            if (!password) {
+                document.getElementById('password').style.borderColor = '#ff6b6b';
+                isValid = false;
+            } else if (password.length < 6) {
+                showNotification('Пароль должен быть не менее 6 символов', 'warning');
+                document.getElementById('password').style.borderColor = '#ff6b6b';
+                return false;
+            }
+            
+            // Проверка подтверждения пароля
+            if (!confirmPassword) {
+                document.getElementById('confirmPassword').style.borderColor = '#ff6b6b';
+                isValid = false;
+            }
+            
+            // Проверка СОВПАДЕНИЯ паролей (всплывающее окошко)
+            if (password && confirmPassword && password !== confirmPassword) {
+                showNotification('Пароли не совпадают! Пожалуйста, введите одинаковые пароли в оба поля.', 'error');
+                document.getElementById('password').style.borderColor = '#ff6b6b';
+                document.getElementById('confirmPassword').style.borderColor = '#ff6b6b';
+                return false;
+            }
+            
+            // Проверка чекбокса
+            if (!checkbox.checked) {
+                showNotification('Пожалуйста, согласитесь с условиями', 'warning');
+                return false;
+            }
+            
+            // Если есть ошибки заполнения полей
+            if (!isValid) {
+                showNotification('Пожалуйста, заполните все поля', 'warning');
+                return false;
+            }
+            
+            // Если всё ок - показываем успех и переходим
+            showNotification('Регистрация успешна! Переход к выбору жанров...', 'success');
+            
+            // Задержка перед переходом, чтобы пользователь увидел сообщение
+            setTimeout(() => {
+                window.location.href = 'create-account-step2.html';
+            }, 1500);
+        }
+        
+        // Функция проверки email (только английские буквы в локальной части)
+        function isValidEmail(email) {
+            // Разделяем email на локальную часть и домен
+            const parts = email.split('@');
+            if (parts.length !== 2) return false;
+            
+            const localPart = parts[0];
+            const domain = parts[1];
+            
+            // Проверяем локальную часть (только английские буквы, цифры и разрешенные символы)
+            const localPartRegex = /^[a-zA-Z0-9._-]+$/;
+            if (!localPartRegex.test(localPart)) {
+                return false;
+            }
+            
+            // Проверяем домен (стандартная проверка)
+            const domainRegex = /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            return domainRegex.test(domain);
+        }
+        
+        // Проверка при вводе email (подсказка)
+        document.getElementById('email').addEventListener('blur', function() {
+            const email = this.value.trim();
+            if (email && !isValidEmail(email)) {
+                this.style.borderColor = '#ff6b6b';
+            }
+        });
+        
+        // Проверка совпадения паролей при вводе
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            
+            if (password && confirmPassword) {
+                if (password === confirmPassword) {
+                    this.style.borderColor = '#4CAF50'; // Зеленый если совпадают
+                    document.getElementById('password').style.borderColor = '#4CAF50';
+                } else {
+                    this.style.borderColor = '#ff6b6b'; // Красный если не совпадают
+                    document.getElementById('password').style.borderColor = '#ff6b6b';
+                }
+            }
+        });
+        
+        // Нажатие Enter для отправки формы
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                validateForm();
+            }
+        });
+        // В функции успешной авторизации/регистрации:
+function onLoginSuccess() {
+    showNotification('Вход выполнен успешно!', 'success');
+    
+    // Сохраняем пользователя в localStorage
+    const userData = {
+        name: "Фиксик",
+        email: document.getElementById('email').value || "user@example.com",
+        favoriteGenres: ["Поп", "Рок", "Хип-Хоп"],
+        isLoggedIn: true
+    };
+    
+    localStorage.setItem('melodymap_user', JSON.stringify(userData));
+    
+    // Переходим на музыкальную страницу через 1.5 секунды
+    setTimeout(() => {
+        window.location.href = 'music.html';
+    }, 1500);
+}
+    </script>
+</body>
+</html>

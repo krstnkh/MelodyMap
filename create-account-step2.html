@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор жанров | MelodyMap</title>
+
+    <!-- Стили -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ОСНОВНЫЕ СТИЛИ */
+        .register-page {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Open Sans', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .wrapper {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 1000px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        h1 {
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+        
+        /* ПРОГРЕСС-БАР */
+        .registration-progress {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+            gap: 10px;
+        }
+        
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .progress-step.completed .step-number {
+            background: #7a4bc4;
+            border-color: #7a4bc4;
+            color: white;
+        }
+        
+        .progress-step.active .step-number {
+            background: white;
+            border-color: white;
+            color: #7a4bc4;
+            transform: scale(1.1);
+        }
+        
+        .progress-line {
+            width: 120px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* ОПИСАНИЕ */
+        .step-description {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        
+        /* СЧЕТЧИК */
+        .selected-count {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .selected-count .counter-number {
+            background-color: white;
+            color: #7a4bc4;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 5px;
+        }
+        
+        .selected-count .counter-text {
+            display: inline;
+        }
+        
+        /* КОНТЕЙНЕР ЖАНРОВ */
+        .genres-list-container {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+            width: 100%;
+            margin-left: -27px;
+        }
+        
+        /* СЕТКА 6 КОЛОНОК */
+        .genres-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+            
+        }
+        
+        /* КНОПКИ ЖАНРОВ */
+        .genre-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 20px 8px;
+            color: white;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .genre-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+        
+        .genre-item.selected {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: white;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* КНОПКИ НАВИГАЦИИ */
+        .selection-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .selection-buttons .btn {
+            flex: 1;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3) !important;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white !important;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #7a4bc4 0%, #5a2d9c 100%);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #8a5bd4 0%, #6a3dac 100%);
+            transform: translateY(-2px);
+        }
+        
+        .skip-link {
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .skip-text {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .skip-text:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        /* СТИЛИ ДЛЯ ВСПЛЫВАЮЩИХ ОКОШЕК (как в регистрации) */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background-color: #ff6b6b;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            z-index: 1000;
+            opacity: 0;
+            animation: slideIn 3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 400px;
+        }
+        
+        .notification.success {
+            background-color: #4CAF50;
+        }
+        
+        .notification.warning {
+            background-color: #ff9800;
+        }
+        
+        .notification i {
+            font-size: 18px;
+        }
+        
+        @keyframes slideIn {
+            0% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+            10% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            90% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+        }
+        
+        /* АДАПТИВНОСТЬ */
+        @media (max-width: 1200px) {
+            .genres-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .genres-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .wrapper {
+                max-width: 95%;
+                padding: 30px;
+            }
+            
+            .progress-line {
+                width: 80px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .genres-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .wrapper {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .genres-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .wrapper {
+                padding: 20px;
+            }
+            
+            .genre-item {
+                min-height: 75px;
+                padding: 15px 6px;
+                font-size: 14px;
+            }
+            
+            .progress-line {
+                width: 50px;
+            }
+        }
+    </style>
+</head>
+<body class="register-page">
+    <div class="wrapper">
+        <!-- ПРОГРЕСС-БАР -->
+        <div class="registration-progress">
+            <div class="progress-step completed">
+                <div class="step-number">1</div>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step active">
+                <div class="step-number">2</div>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step">
+                <div class="step-number">3</div>
+            </div>
+        </div>
+
+        <h1>Выберите любимые жанры</h1>
+        <p class="step-description">Выберите до 4 жанров, которые вам нравятся</p>
+        
+        <!-- СЧЕТЧИК -->
+        <div class="selected-count">
+            <span class="counter-number" id="selectedCounter">0</span>
+            <span class="counter-text">из 4 выбрано</span>
+        </div>
+
+        <!-- КОНТЕЙНЕР С ЖАНРАМИ -->
+        <div class="genres-list-container">
+            <div class="genres-grid" id="genresContainer">
+                <!-- Жанры будут добавлены случайным образом -->
+            </div>
+        </div>
+
+        <div class="selection-buttons">
+            <button type="button" class="btn btn-outline" onclick="window.location.href='register.html'">
+                <i class="fas fa-arrow-left"></i> Назад
+            </button>
+            <button type="button" class="btn btn-primary" id="continueBtn" onclick="completeRegistration()">
+                Завершить <i class="fas fa-check"></i>
+            </button>
+        </div>
+
+        <div class="skip-link">
+            <a href="music.html" class="skip-text">Пропустить и выбрать позже</a>
+        </div>
+    </div>
+
+    <script>
+        // Все жанры
+        const allGenres = [
+            { id: "pop", name: "Поп" },
+            { id: "hiphop", name: "Хип-Хоп" },
+            { id: "rock", name: "Рок" },
+            { id: "country", name: "Кантри" },
+            { id: "electronic", name: "Электронная" },
+            { id: "rnb", name: "R&B" },
+            { id: "latino", name: "Латино" },
+            { id: "kpop", name: "K-Pop" },
+            { id: "indie", name: "Инди" },
+            { id: "jazz", name: "Джаз" },
+            { id: "classical", name: "Классика" },
+            { id: "metal", name: "Металл" },
+            { id: "reggae", name: "Регги" },
+            { id: "blues", name: "Блюз" }
+        ];
+
+        // Функция для показа всплывающего окошка (как в регистрации)
+        function showNotification(message, type = 'warning') {
+            // Удаляем старое уведомление если есть
+            const oldNotification = document.querySelector('.notification');
+            if (oldNotification) oldNotification.remove();
+            
+            // Создаем новое уведомление
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            
+            // Выбираем иконку в зависимости от типа
+            let icon = 'fa-exclamation-triangle';
+            if (type === 'success') icon = 'fa-check-circle';
+            if (type === 'error') icon = 'fa-exclamation-circle';
+            
+            notification.innerHTML = `
+                <i class="fas ${icon}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Удаляем уведомление через 3 секунды
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+
+        // Перемешивание массива
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Загрузка страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Перемешиваем жанры
+            const shuffledGenres = shuffleArray([...allGenres]);
+            const container = document.getElementById('genresContainer');
+            container.innerHTML = '';
+            
+            // Добавляем жанры
+            shuffledGenres.forEach(genre => {
+                const div = document.createElement('div');
+                div.className = 'genre-item';
+                div.setAttribute('data-genre', genre.id);
+                div.textContent = genre.name;
+                container.appendChild(div);
+            });
+            
+            // Инициализируем выбор
+            initSelection();
+        });
+
+        function initSelection() {
+            const items = document.querySelectorAll('.genre-item');
+            const counter = document.getElementById('selectedCounter');
+            let selectedGenres = [];
+            
+            items.forEach(item => {
+                item.addEventListener('click', function() {
+                    const genre = this.getAttribute('data-genre');
+                    const isSelected = this.classList.contains('selected');
+                    
+                    if (isSelected) {
+                        // Убираем выбор
+                        this.classList.remove('selected');
+                        selectedGenres = selectedGenres.filter(g => g !== genre);
+                    } else {
+                        // Проверяем лимит (максимум 4)
+                        if (selectedGenres.length >= 4) {
+                            showNotification('Максимум 4 жанра!', 'error');
+                            return;
+                        }
+                        
+                        // Добавляем выбор
+                        this.classList.add('selected');
+                        selectedGenres.push(genre);
+                    }
+                    
+                    // Обновляем счетчик
+                    counter.textContent = selectedGenres.length;
+                    counter.style.transform = 'scale(1.3)';
+                    setTimeout(() => {
+                        counter.style.transform = 'scale(1)';
+                    }, 200);
+                    
+                    // Сохраняем
+                    localStorage.setItem('selectedGenres', JSON.stringify(selectedGenres));
+                });
+            });
+            
+            // Загружаем сохраненные
+            const saved = localStorage.getItem('selectedGenres');
+            if (saved) {
+                try {
+                    const savedGenres = JSON.parse(saved);
+                    savedGenres.forEach(genreId => {
+                        const item = document.querySelector(`[data-genre="${genreId}"]`);
+                        if (item) {
+                            item.classList.add('selected');
+                            selectedGenres.push(genreId);
+                        }
+                    });
+                    
+                    counter.textContent = selectedGenres.length;
+                } catch (e) {
+                    console.log('Ошибка загрузки');
+                }
+            }
+        }
+        
+        function completeRegistration() {
+    const selectedItems = document.querySelectorAll('.genre-item.selected');
+    const selectedGenres = [];
+    
+    selectedItems.forEach(item => {
+        selectedGenres.push({
+            id: item.getAttribute('data-genre'),
+            name: item.textContent
+        });
+    });
+    
+    // Сохраняем выбранные жанры
+    localStorage.setItem('userFavoriteGenres', JSON.stringify(selectedGenres));
+    localStorage.removeItem('selectedGenres');
+    
+    // ПРЕЖДЕ ВСЕГО: Получаем данные пользователя из первого шага регистрации
+    let user = JSON.parse(localStorage.getItem('melodymap_user')) || 
+               JSON.parse(localStorage.getItem('melodymap_current_user')) || 
+               {};
+    
+    // Если пользователя нет, создаем нового
+    if (!user.name) {
+        user = {
+            id: Date.now(),
+            name: 'Новый пользователь',
+            email: 'user@example.com',
+            username: 'user' + Date.now(),
+            isLoggedIn: true,
+            points: 0,
+            badges: [],
+            playlists: [],
+            createdAt: new Date().toISOString()
+        };
+    }
+    
+    // Добавляем выбранные жанры к пользователю
+    user.favoriteGenres = selectedGenres.map(g => g.name);
+    
+    // Сохраняем обновленного пользователя
+    localStorage.setItem('melodymap_user', JSON.stringify(user));
+    localStorage.setItem('melodymap_current_user', JSON.stringify(user));
+    
+    // Добавляем в список пользователей
+    const existingUsers = JSON.parse(localStorage.getItem('melodymap_users') || '[]');
+    const userExists = existingUsers.some(u => u.email === user.email || u.username === user.username);
+    
+    if (!userExists) {
+        existingUsers.push(user);
+        localStorage.setItem('melodymap_users', JSON.stringify(existingUsers));
+    }
+    
+    // Показываем уведомление
+    if (selectedGenres.length === 0) {
+        showNotification('Вы не выбрали ни одного жанра. Вы сможете выбрать их позже в настройках.', 'warning');
+    } else if (selectedGenres.length === 1) {
+        showNotification(`Вы выбрали 1 жанр: ${selectedGenres[0].name}`, 'success');
+    } else {
+        const genreNames = selectedGenres.map(g => g.name).join(', ');
+        showNotification(`Вы выбрали ${selectedGenres.length} жанра: ${genreNames}`, 'success');
+    }
+    
+    // Задержка перед переходом, чтобы пользователь увидел сообщение
+    setTimeout(() => {
+        window.location.href = 'music.html';
+    }, 1500);
+}
+        
+        // Нажатие Enter для отправки формы
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                completeRegistration();
+            }
+        });
+    </script>
+</body>
+</html>

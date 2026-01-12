@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MelodyMap - Моя музыка</title>
+    
+    <!-- Подключаем стили главной страницы -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/music.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="music-page">
+    <!-- Шапка в стиле главной страницы -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="music.html" class="logo">
+                    <i class="fas fa-music"></i>
+                    <span>MelodyMap</span>
+                </a>
+                
+                <div class="nav-menu">
+                    <a href="music.html" class="nav-link active">
+                        <i class="fas fa-home"></i>
+                        <span>Главная</span>
+                    </a>
+                    <a href="search.html" class="nav-link">
+                        <i class="fas fa-search"></i>
+                        <span>Поиск</span>
+                    </a>
+                    <a href="library.html" class="nav-link">
+                        <i class="fas fa-book"></i>
+                        <span>Медиатека</span>
+                    </a>
+                    
+                    <!-- Профиль пользователя -->
+                    <div class="user-profile" id="userProfile">
+                        <div class="user-avatar" id="userAvatar">
+                            Ф
+                        </div>
+                        <span class="user-name" id="userName">Фиксик</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="music-content">
+        <!-- Секция приветствия -->
+        <section class="welcome-section">
+            <div class="welcome-card">
+                <div class="greeting">
+                    <h2>Добро пожаловать, <span id="greetingName">Фиксик</span>!</h2>
+                    <p id="greetingText">Рады видеть вас снова. Вот музыка, подобранная специально для вас:</p>
+                    <div class="genre-tags" id="userGenresContainer">
+                        <!-- Динамически заполнятся выбранными жанрами -->
+                    </div>
+                </div>
+                <div class="welcome-icon">
+                    <i class="fas fa-headphones-alt"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Основные плейлисты (всегда показываем) -->
+        <section class="genre-section">
+            <div class="section-header">
+                <h3>Плейлисты для вас</h3>
+                <a href="#" class="see-all">Все плейлисты</a>
+            </div>
+            
+            <div class="playlists-grid">
+                <!-- Плейлист 1 -->
+                <div class="playlist-card" data-playlist="liked">
+                    <div class="playlist-cover" style="background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="playlist-info">
+                        <h4 class="playlist-title">Любимые треки</h4>
+                        <p class="playlist-desc">Треки, которые вам понравились</p>
+                        <span class="track-count" id="favoritesCount">0 треков</span>
+                    </div>
+                </div>
+                
+                <!-- Плейлист 2 -->
+                <div class="playlist-card" data-playlist="running">
+                    <div class="playlist-cover" style="background: linear-gradient(135deg, #5680E9 0%, #8860D0 100%);">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="playlist-info">
+                        <h4 class="playlist-title">Энергичный бег</h4>
+                        <p class="playlist-desc">Для активных тренировок</p>
+                        <span class="track-count">18 треков</span>
+                    </div>
+                </div>
+                
+                <!-- Плейлист 3 -->
+                <div class="playlist-card" data-playlist="chill">
+                    <div class="playlist-cover" style="background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <div class="playlist-info">
+                        <h4 class="playlist-title">Вечерний чилл</h4>
+                        <p class="playlist-desc">Расслабляющая музыка для отдыха</p>
+                        <span class="track-count">22 трека</span>
+                    </div>
+                </div>
+                
+                <!-- Плейлист 4 -->
+                <div class="playlist-card" data-playlist="study">
+                    <div class="playlist-cover" style="background: linear-gradient(135deg, #FFD166 0%, #FFB347 100%);">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="playlist-info">
+                        <h4 class="playlist-title">Для учебы</h4>
+                        <p class="playlist-desc">Фоновая музыка для концентрации</p>
+                        <span class="track-count">15 треков</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Рекомендации дня -->
+        <section class="genre-section">
+            <div class="section-header">
+                <h3>Рекомендации дня</h3>
+                <div class="recommendation-subtitle" id="recommendationSubtitle">Возможно, вам понравятся эти треки</div>
+                <a href="#" class="see-all">Больше рекомендаций</a>
+            </div>
+            
+            <div class="tracks-grid" id="recommendationsContainer">
+                <!-- Динамически заполнится -->
+            </div>
+        </section>
+
+        <!-- Секции по жанрам (будет генерироваться динамически) -->
+        <div id="genreSectionsContainer">
+            <!-- Динамически добавятся секции для каждого жанра -->
+        </div>
+
+        <!-- Секция "Если нет жанров" -->
+        <section class="no-genres-section" id="noGenresSection" style="display: none;">
+            <div class="section-header">
+                <h3>Вы не выбрали жанры</h3>
+                <p>Поэтому мы предложим вам наши рекомендации</p>
+            </div>
+            
+            <div class="random-genres-grid" id="randomGenresGrid">
+                <!-- Случайные жанры будут сгенерированы через JavaScript -->
+            </div>
+        </section>
+<!-- Исследуй музыкальные жанры (новый порядок 3×5) -->
+<section class="explore-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Исследуй музыкальные жанры</h2>
+            <p>Открой для себя разнообразие музыкальных направлений</p>
+        </div>
+        
+        <div class="genres-grid">
+            <!-- Ряд 1: Поп, Хип-Хоп, Рок -->
+            <div class="genre-card" data-genre="pop">
+                <div class="genre-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>Поп</h3>
+                <p>Актуальные хиты и поп-классика</p>
+                <a href="search.html?genre=pop" class="genre-btn">
+                    Изучить
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="genre-card" data-genre="hiphop">
+                <div class="genre-icon">
+                    <i class="fas fa-microphone-alt"></i>
+                </div>
+                <h3>Хип-Хоп</h3>
+                <p>Рэп, трэп и хип-хоп культура</p>
+                <a href="search.html?genre=hiphop" class="genre-btn">
+                    Изучить
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="genre-card" data-genre="rock">
+                <div class="genre-icon">
+                    <i class="fas fa-guitar"></i>
+                </div>
+                <h3>Рок</h3>
+                <p>От классического рока до альтернативы</p>
+                <a href="search.html?genre=rock" class="genre-btn">
+                    Изучить
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <!-- Ряд 2: Кантри, Электро, R&B -->
+            <div class="genre-card" data-genre="country">
+                <div class="genre-icon">
+                    <i class="fas fa-guitar"></i>
+                </div>
+                <h3>Кантри</h3>
+                <p>Народная музыка США</p>
+                <a href="search.html?genre=country" class="genre-btn">
+                    Изучить
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="genre-card" data-genre="electronic">
+                <div class="genre-icon">
+                    <i class="fas fa-headphones"></i>
+                </div>
+                <h3>Электроника</h3>
+                <p>EDM, хаус, техно и транс</p>
+                <a href="search.html?genre=electronic" class="genre-btn">
+                    Изучить
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="genre-card" data-genre="rnb">
+                <div class="genre-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3>R&B</h3>
+                <p>Ритм-энд-блюз и соул</p>
+                <a href="search.html?genre=rnb" class="genre-btn">
+                    Изучить
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <!-- Ряд 3: Латино, K-Pop, Инди -->
+            <div class="genre-card" data-genre="latin">
+                <div class="genre-icon">
+                    <i class="fas fa-music"></i>
+                </div>
+                <h3>Латино</h3>
+                <p>Латиноамериканская музыка</p>
+                <a href="search.html?genre=latin" class="genre-btn">
+                    Изучить
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="genre-card" data-genre="kpop">
+                <div class="genre-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>K-Pop</h3>
+                <p>Корейская поп-музыка</p>
+                <a href="search.html?genre=kpop" class="genre-btn">
+                    Изучить
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="genre-card" data-genre="indie">
+                <div class="genre-icon">
+                    <i class="fas fa-record-vinyl"></i>
+                </div>
+                <h3>Инди</h3>
+                <p>Независимая музыка</p>
+                <a href="search.html?genre=indie" class="genre-btn">
+                    Изучить
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <!-- Ряд 4: Джаз, Классика, Металл -->
+            <div class="genre-card" data-genre="jazz">
+                <div class="genre-icon">
+                    <i class="fas fa-music"></i>
+                </div>
+                <h3>Джаз</h3>
+                <p>Импровизация и сложные гармонии</p>
+                <a href="search.html?genre=jazz" class="genre-btn">
+                    Изучить
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="genre-card" data-genre="classical">
+                <div class="genre-icon">
+                    <i class="fas fa-violin"></i>
+                </div>
+                <h3>Классика</h3>
+                <p>Академическая музыка</p>
+                <a href="search.html?genre=classical" class="genre-btn">
+                    Изучить
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="genre-card" data-genre="metal">
+                <div class="genre-icon">
+                    <i class="fas fa-volume-up"></i>
+                </div>
+                <h3>Металл</h3>
+                <p>Тяжелая гитарная музыка</p>
+                <a href="search.html?genre=metal" class="genre-btn">
+                    Изучить
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <!-- Ряд 5: Регги, Блюз, Пустая ячейка -->
+            <div class="genre-card" data-genre="reggae">
+                <div class="genre-icon">
+                    <i class="fas fa-sun"></i>
+                </div>
+                <h3>Регги</h3>
+                <p>Ямайская музыкальная форма</p>
+                <a href="search.html?genre=reggae" class="genre-btn">
+                    Изучить
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="genre-card" data-genre="blues">
+                <div class="genre-icon">
+                    <i class="fas fa-guitar"></i>
+                </div>
+                <h3>Блюз</h3>
+                <p>Афроамериканская народная музыка</p>
+                <a href="search.html?genre=blues" class="genre-btn">
+                    Изучить
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <!-- Пустая ячейка для выравнивания сетки -->
+            <div class="genre-card empty"></div>
+        </div>
+    </div>
+</section>
+    </main>
+
+    <!-- Фиксированный плеер -->
+    <div class="music-player">
+        <div class="player-controls">
+            <button class="player-btn prev-btn" id="prevBtn"><i class="fas fa-step-backward"></i></button>
+            <button class="player-btn play-btn" id="playBtn"><i class="fas fa-play"></i></button>
+            <button class="player-btn next-btn" id="nextBtn"><i class="fas fa-step-forward"></i></button>
+        </div>
+        
+        <div class="player-info">
+            <div class="player-track" id="currentTrack">Выберите трек</div>
+            <div class="player-artist" id="currentArtist">Начните воспроизведение</div>
+        </div>
+        
+        <div class="progress-container">
+            <span class="progress-time" id="currentTime">0:00</span>
+            <div class="progress-bar" id="progressBar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-time" id="totalTime">0:00</span>
+        </div>
+        
+        <div class="volume-control">
+            <button class="player-btn" id="volumeBtn"><i class="fas fa-volume-up"></i></button>
+            <input type="range" min="0" max="100" value="80" class="volume-slider" id="volumeSlider">
+        </div>
+    </div>
+
+    <!-- Попап профиля -->
+    <div class="profile-popup" id="profilePopup">
+        <div class="popup-content">
+            <a href="profile.html"><i class="fas fa-user"></i> Профиль</a>
+            <a href="settings.html"><i class="fas fa-cog"></i> Настройки</a>
+            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+        </div>
+    </div>
+
+    <!-- Уведомление -->
+    <div id="notification" class="notification" style="display: none;"></div>
+
+    <script src="js/music.js"></script>
+    <script src="js/music-content.js"></script>
+
+    <script>
+        // Адаптивное меню для телефонов
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.querySelector('.nav-menu');
+            const userProfile = document.getElementById('userProfile');
+            const profilePopup = document.getElementById('profilePopup');
+            
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                });
+                
+                // Закрытие меню при клике вне его
+                document.addEventListener('click', function(event) {
+                    if (!menuToggle.contains(event.target) && !navMenu.contains(event.target)) {
+                        navMenu.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Открытие/закрытие попапа профиля
+            if (userProfile && profilePopup) {
+                userProfile.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    profilePopup.style.display = profilePopup.style.display === 'block' ? 'none' : 'block';
+                });
+                
+                // Закрытие попапа при клике вне его
+                document.addEventListener('click', function() {
+                    profilePopup.style.display = 'none';
+                });
+            }
+            
+            // Выход из системы
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('melodymap_user');
+                    localStorage.removeItem('melodymap_current_user');
+                    localStorage.removeItem('userFavoriteGenres');
+                    localStorage.removeItem('melodymap_favorites');
+                    window.location.href = 'index.html';
+                });
+            }
+            
+            // Отладочная информация при загрузке
+            console.log('=== MUSIC.HTML ЗАГРУЖЕН ===');
+            console.log('melodymap_user:', JSON.parse(localStorage.getItem('melodymap_user') || '{}'));
+            console.log('melodymap_current_user:', JSON.parse(localStorage.getItem('melodymap_current_user') || '{}'));
+            console.log('userFavoriteGenres:', JSON.parse(localStorage.getItem('userFavoriteGenres') || '[]'));
+            
+            // Проверяем авторизацию
+            const user = JSON.parse(localStorage.getItem('melodymap_user') || localStorage.getItem('melodymap_current_user') || '{}');
+            if (!user.isLoggedIn && !user.name) {
+                console.warn('Пользователь не авторизован!');
+                // Можно добавить редирект на страницу входа
+                // window.location.href = 'login.html';
+            }
+        });
+    </script>
+    
+    <!-- ДОБАВЛЕННЫЙ ОТЛАДОЧНЫЙ КОД (в конце body) -->
+    <script>
+        // Отладочная информация
+        console.log('=== ПРОВЕРКА ХРАНИЛИЩА ===');
+        console.log('melodymap_user:', localStorage.getItem('melodymap_user'));
+        console.log('melodymap_current_user:', localStorage.getItem('melodymap_current_user'));
+        console.log('userFavoriteGenres:', localStorage.getItem('userFavoriteGenres'));
+        console.log('melodymap_users:', localStorage.getItem('melodymap_users'));
+        
+        // Функция для тестирования жанров
+        function testRegistrationFlow() {
+            // 1. Регистрация
+            const user = {
+                name: 'Тест Кристина',
+                email: 'test@example.com',
+                username: 'testuser',
+                favoriteGenres: ['Поп', 'Рок', 'Хип-Хоп', 'Джаз'],
+                isLoggedIn: true
+            };
+            
+            // 2. Сохраняем везде
+            localStorage.setItem('melodymap_user', JSON.stringify(user));
+            localStorage.setItem('melodymap_current_user', JSON.stringify(user));
+            
+            // 3. Сохраняем жанры отдельно
+            const genres = [
+                { id: 'pop', name: 'Поп' },
+                { id: 'rock', name: 'Рок' },
+                { id: 'hiphop', name: 'Хип-Хоп' },
+                { id: 'jazz', name: 'Джаз' }
+            ];
+            localStorage.setItem('userFavoriteGenres', JSON.stringify(genres));
+            
+            // 4. Обновляем страницу
+            location.reload();
+            
+            console.log('Тестовые данные установлены!');
+        }
+        
+        // Принудительная установка тестовых данных (если нужно)
+        if (!localStorage.getItem('melodymap_user') && !localStorage.getItem('melodymap_current_user')) {
+            console.log('Пользователь не найден, создаем тестового...');
+            const testUser = {
+                name: 'Тест Кристина',
+                favoriteGenres: ['Поп', 'Рок', 'Хип-Хоп', 'Электронная'],
+                isLoggedIn: true
+            };
+            localStorage.setItem('melodymap_user', JSON.stringify(testUser));
+            localStorage.setItem('melodymap_current_user', JSON.stringify(testUser));
+            console.log('Установлен тестовый пользователь');
+            
+            // Добавляем тестовые жанры
+            const testGenres = [
+                { id: 'pop', name: 'Поп' },
+                { id: 'rock', name: 'Рок' },
+                { id: 'hiphop', name: 'Хип-Хоп' },
+                { id: 'electronic', name: 'Электронная' }
+            ];
+            localStorage.setItem('userFavoriteGenres', JSON.stringify(testGenres));
+        }
+        
+        // Выводим текущие жанры
+        setTimeout(function() {
+            const user = JSON.parse(localStorage.getItem('melodymap_user') || '{}');
+            console.log('Текущие жанры пользователя:', user.favoriteGenres || 'Нет жанров');
+            
+            // Проверяем отображение на странице
+            const container = document.getElementById('userGenresContainer');
+            if (container) {
+                console.log('Контейнер для жанров найден, содержимое:', container.innerHTML);
+            } else {
+                console.error('Контейнер userGenresContainer не найден!');
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

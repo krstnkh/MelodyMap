@@ -1,0 +1,1115 @@
+/* music.css - оптимизированные стили для музыкальной страницы */
+
+/* ===== ОСНОВНЫЕ СТИЛИ СТРАНИЦЫ ===== */
+.music-page {
+    font-family: 'Open Sans', sans-serif;
+    background: linear-gradient(135deg, #f0f5ff 0%, #f7f2ff 100%);
+    color: #333333;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ===== ШАПКА ===== */
+.music-page .header {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 10px 0;
+}
+
+.music-page .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.music-page .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #8860D0;
+}
+
+.music-page .logo i {
+    font-size: 28px;
+}
+
+.music-page .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.music-page .nav-link {
+    color: #333333;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.music-page .nav-link:hover {
+    color: #5680E9;
+}
+
+.music-page .nav-link.active {
+    color: #8860D0;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #8860D0;
+    cursor: pointer;
+}
+
+/* ===== ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ ===== */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    position: relative;
+    padding: 5px 10px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.user-profile:hover {
+    background-color: #f8f9ff;
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #5680E9 0%, #8860D0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.user-name {
+    font-weight: 600;
+    color: #333333;
+}
+
+.profile-popup {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    min-width: 180px;
+    z-index: 1001;
+    display: none;
+}
+
+.popup-content {
+    padding: 10px 0;
+}
+
+.popup-content a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    color: #333333;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.popup-content a:hover {
+    background: #f8f9ff;
+    color: #5680E9;
+}
+
+/* ===== ГЛАВНЫЙ КОНТЕНТ ===== */
+.music-content {
+    padding-top: 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px 100px;
+}
+
+/* ===== СЕКЦИЯ ПРИВЕТСТВИЯ ===== */
+.welcome-section {
+    margin-bottom: 60px;
+}
+
+.welcome-card {
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.3s ease;
+}
+
+.welcome-card:hover {
+    transform: translateY(-5px);
+}
+
+.greeting h2 {
+    color: #8860D0;
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+/* ===== ЖАНРОВЫЕ ТЕГИ ===== */
+.genre-tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.genre-tag {
+    background: rgba(86, 128, 233, 0.1);
+    color: #5680E9;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    margin: 0 5px 5px 0;
+}
+
+.genre-tag:hover {
+    background: rgba(86, 128, 233, 0.2);
+    transform: translateY(-2px);
+}
+
+.genre-tag i {
+    font-size: 12px;
+}
+
+.genre-tag.no-genre {
+    background: rgba(136, 96, 208, 0.1);
+    color: #8860D0;
+    border: 1px dashed #8860D0;
+}
+
+.genre-tag.no-genre:hover {
+    background: rgba(136, 96, 208, 0.2);
+}
+
+/* ===== ОБЩИЕ СТИЛИ ДЛЯ ВСЕХ СЕКЦИЙ ===== */
+/* ОСНОВНОЙ КОНТЕЙНЕР ДЛЯ ГЕНЕРИРУЕМЫХ СЕКЦИЙ */
+#genreSectionsContainer {
+    margin-bottom: 60px;
+}
+
+/* ОБЩИЙ СТИЛЬ ДЛЯ ВСЕХ СЕКЦИЙ */
+.genre-section {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+    border-top: 4px solid transparent;
+    transition: all 0.3s ease;
+}
+
+/* Заголовок секции (для всех типов) */
+.genre-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.genre-section h3 {
+    margin: 0;
+    color: #333333;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.see-all {
+    color: #5680E9;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: rgba(86, 128, 233, 0.1);
+    transition: all 0.3s ease;
+}
+
+.see-all:hover {
+    background: rgba(86, 128, 233, 0.2);
+    color: #4568c9;
+    text-decoration: none;
+}
+
+/* ===== СТИЛИ ДЛЯ РАЗНЫХ ТИПОВ СЕКЦИЙ ===== */
+/* ПОЛНОШИРИННАЯ СЕКЦИЯ (для 1 жанра) */
+.genre-section.full {
+    grid-column: span 2;
+    border-top-color: #8860D0;
+}
+
+/* СЕКЦИЯ В ВЕРХНЕЙ ЧАСТИ (для 3 жанров) */
+.genre-section.top {
+    grid-column: span 2;
+    border-top-color: #5680E9;
+    margin-bottom: 30px;
+}
+
+/* СЛУЧАЙНЫЕ ЖАНРЫ (если нет выбранных) */
+.genre-section.random {
+    border-top-color: #4ECDC4;
+}
+
+/* РЯДЫ ЖАНРОВ */
+.genre-sections-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+    background: linear-gradient(135deg, #f8f9ff 0%, #f0f5ff 100%);
+    padding: 30px;
+    border-radius: 16px;
+}
+
+/* ЛЕВАЯ СЕКЦИЯ В РЯДУ */
+.genre-section.left {
+    border-top-color: #FF6B6B;
+}
+
+/* ПРАВАЯ СЕКЦИЯ В РЯДУ */
+.genre-section.right {
+    border-top-color: #FFD166;
+}
+
+/* ===== СЕКЦИЯ БЕЗ ЖАНРОВ ===== */
+.no-genres-section {
+    text-align: center;
+    padding: 40px 30px;
+    background: linear-gradient(135deg, #f8f9ff 0%, #f0f5ff 100%);
+    border-radius: 16px;
+    margin: 30px 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.no-genres-section .section-header h3 {
+    color: #8860D0;
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.no-genres-section .section-header p {
+    color: #666666;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+/* СЕТКА ДЛЯ СЛУЧАЙНЫХ ЖАНРОВ */
+.random-genres-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+/* ===== СЕТКИ ДЛЯ ПЛЕЙЛИСТОВ ===== */
+/* ОСНОВНАЯ СЕТКА ПЛЕЙЛИСТОВ (для секции "Плейлисты для вас") */
+.playlists-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.playlist-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.playlist-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.playlist-cover {
+    height: 140px;
+    background: linear-gradient(135deg, #5680E9 0%, #8860D0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 40px;
+}
+
+.playlist-info {
+    padding: 20px;
+}
+
+.playlist-title {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #333333;
+    font-size: 16px;
+}
+
+.playlist-desc {
+    color: #666666;
+    font-size: 14px;
+    margin-bottom: 15px;
+    line-height: 1.4;
+    min-height: 40px;
+}
+
+.track-count {
+    color: #5680E9;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* МАЛЕНЬКАЯ СЕТКА ПЛЕЙЛИСТОВ (для структурированных секций) */
+.playlists-grid-small {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.playlist-card-small {
+    display: flex;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.playlist-card-small:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    border-color: rgba(86, 128, 233, 0.3);
+}
+
+.playlist-cover-small {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.playlist-info-small {
+    padding: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.playlist-title-small {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0 0 5px 0;
+    color: #333333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.playlist-desc-small {
+    font-size: 0.8rem;
+    color: #666666;
+    margin: 0 0 8px 0;
+    line-height: 1.4;
+    height: 2.8em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.track-count-small {
+    font-size: 0.75rem;
+    color: #888888;
+    font-weight: 500;
+}
+
+/* ===== РЕКОМЕНДАЦИИ ДНЯ ===== */
+.recommendation-subtitle {
+    color: #666666;
+    font-size: 14px;
+    margin: 5px 0 20px;
+    font-weight: 400;
+}
+
+.tracks-grid {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.track-item {
+    display: grid;
+    grid-template-columns: 40px 1fr auto auto;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+}
+
+.track-item:last-child {
+    border-bottom: none;
+}
+
+.track-item:hover {
+    background-color: rgba(86, 128, 233, 0.05);
+}
+
+.track-number {
+    font-size: 0.9rem;
+    color: #666666;
+    font-weight: 600;
+}
+
+.track-info {
+    padding: 0 15px;
+}
+
+.track-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 3px;
+}
+
+.track-artist {
+    font-size: 0.85rem;
+    color: #666666;
+}
+
+.track-duration {
+    font-size: 0.85rem;
+    color: #666666;
+    padding: 0 15px;
+}
+
+.track-btn {
+    background: #5680E9;
+    color: white;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.track-btn:hover {
+    background: #4568c9;
+    transform: scale(1.05);
+}
+
+.track-btn i {
+    font-size: 0.9rem;
+}
+
+/* ===== ИССЛЕДУЙ ЖАНРЫ (новый порядок 3×5) ===== */
+.explore-section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.section-title p {
+    font-size: 1.1rem;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.genres-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.genre-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #f0f0f0;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.genre-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.genre-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: var(--genre-color, #5680E9);
+}
+
+.genre-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: white;
+    background: var(--genre-color, #5680E9);
+    transition: transform 0.3s ease;
+}
+
+.genre-card:hover .genre-icon {
+    transform: scale(1.1) rotate(10deg);
+}
+
+.genre-card h3 {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 10px;
+    font-weight: 600;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.genre-card p {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.4;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.genre-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--genre-color, #5680E9);
+    border: 2px solid var(--genre-color, #5680E9);
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+.genre-btn:hover {
+    background: var(--genre-color, #5680E9);
+    color: white;
+    transform: translateX(5px);
+}
+
+.genre-btn i {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+.genre-btn:hover i {
+    transform: translateX(5px);
+}
+
+/* Цвета для жанров в новом порядке */
+.genre-card[data-genre="pop"] { --genre-color: #5680E9; }      /* Поп - синий */
+.genre-card[data-genre="hiphop"] { --genre-color: #84CEEB; }  /* Хип-Хоп - голубой */
+.genre-card[data-genre="rock"] { --genre-color: #5AB9EA; }    /* Рок - бирюзовый */
+
+.genre-card[data-genre="country"] { --genre-color: #C1C8E4; } /* Кантри - лавандовый */
+.genre-card[data-genre="electronic"] { --genre-color: #8860D0; } /* Электро - фиолетовый */
+.genre-card[data-genre="rnb"] { --genre-color: #5680E9; }     /* R&B - синий */
+
+.genre-card[data-genre="latin"] { --genre-color: #84CEEB; }   /* Латино - голубой */
+.genre-card[data-genre="kpop"] { --genre-color: #5AB9EA; }    /* K-Pop - бирюзовый */
+.genre-card[data-genre="indie"] { --genre-color: #C1C8E4; }   /* Инди - лавандовый */
+
+.genre-card[data-genre="jazz"] { --genre-color: #8860D0; }    /* Джаз - фиолетовый */
+.genre-card[data-genre="classical"] { --genre-color: #5680E9; } /* Классика - синий */
+.genre-card[data-genre="metal"] { --genre-color: #84CEEB; }   /* Металл - голубой */
+
+.genre-card[data-genre="reggae"] { --genre-color: #5AB9EA; }  /* Регги - бирюзовый */
+.genre-card[data-genre="blues"] { --genre-color: #C1C8E4; }   /* Блюз - лавандовый */
+
+/* Для пустой ячейки в последнем ряду */
+.genre-card.empty {
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+    .genres-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .genres-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* На средних экранах убираем пустую ячейку */
+    .genre-card.empty {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .explore-section {
+        padding: 60px 0;
+    }
+    
+    .section-title h2 {
+        font-size: 2rem;
+    }
+    
+    .genres-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    .genre-card {
+        padding: 20px;
+        min-height: 180px;
+    }
+}
+
+@media (max-width: 576px) {
+    .genres-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .genre-card {
+        max-width: 300px;
+        margin: 0 auto;
+    }
+}
+/* ===== СЕКЦИЯ ОБУЧАЮЩИХ ВИДЕО ===== */
+.tutorials-section {
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.tutorials-section .section-header p {
+    color: #666666;
+    font-size: 0.95rem;
+    margin-top: 5px;
+}
+
+.tutorials-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.tutorial-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.tutorial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.tutorial-video {
+    width: 100%;
+    height: 160px;
+    position: relative;
+}
+
+.video-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2rem;
+}
+
+.tutorial-info {
+    padding: 20px;
+}
+
+.tutorial-info h4 {
+    font-size: 1rem;
+    color: #333333;
+    margin: 0 0 10px 0;
+    line-height: 1.3;
+}
+
+.tutorial-info p {
+    font-size: 0.85rem;
+    color: #666666;
+    margin: 0 0 15px 0;
+    line-height: 1.4;
+}
+
+.tutorial-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #888888;
+}
+
+.tutorial-meta span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.tutorial-meta i {
+    font-size: 0.7rem;
+}
+
+/* ===== ПЛЕЕР (ФИКСИРОВАННЫЙ) ===== */
+.music-player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid #e0e0e0;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.player-btn {
+    background: none;
+    border: none;
+    color: #5680E9;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 5px;
+    transition: all 0.3s ease;
+}
+
+.player-btn:hover {
+    color: #4568c9;
+    transform: scale(1.1);
+}
+
+.player-btn.play-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #5680E9;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.player-btn.play-btn:hover {
+    background: #4568c9;
+}
+
+.player-info {
+    flex-grow: 1;
+    min-width: 200px;
+}
+
+.player-track {
+    font-weight: 600;
+    color: #333333;
+    font-size: 14px;
+}
+
+.player-artist {
+    color: #666666;
+    font-size: 12px;
+}
+
+.progress-container {
+    flex-grow: 2;
+    max-width: 400px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.progress-time {
+    font-size: 12px;
+    color: #666666;
+    min-width: 40px;
+}
+
+.progress-bar {
+    flex-grow: 1;
+    height: 4px;
+    background: #e0e0e0;
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #5680E9;
+    width: 30%;
+    transition: width 0.1s linear;
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.volume-slider {
+    width: 80px;
+    cursor: pointer;
+}
+
+/* ===== УВЕДОМЛЕНИЕ ===== */
+.notification {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background-color: #ff6b6b;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-weight: 600;
+    z-index: 1002;
+    opacity: 0;
+    animation: slideIn 3s ease;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 400px;
+}
+
+.notification.success {
+    background-color: #4CAF50;
+}
+
+@keyframes slideIn {
+    0% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+    10% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    90% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 1200px) {
+    .tutorials-grid,
+    .random-genres-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .explore-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .playlists-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .genre-sections-row {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 25px;
+    }
+    
+    .genre-section.full,
+    .genre-section.top {
+        grid-column: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .music-content {
+        padding: 70px 15px 120px;
+    }
+    
+    .welcome-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px;
+    }
+    
+    .welcome-icon {
+        margin-top: 20px;
+    }
+    
+    .nav-menu {
+        gap: 15px;
+    }
+    
+    .user-name {
+        display: none;
+    }
+    
+    .playlists-grid-small,
+    .playlists-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .tutorials-grid,
+    .random-genres-grid,
+    .explore-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .music-player {
+        flex-wrap: wrap;
+        padding: 10px;
+    }
+    
+    .progress-container {
+        order: 1;
+        flex-basis: 100%;
+        margin-top: 10px;
+    }
+    
+    .menu-toggle {
+        display: block;
+    }
+    
+    /* Адаптивное меню */
+    .nav-menu.active {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        z-index: 100;
+    }
+    
+    .nav-menu:not(.active) {
+        display: none;
+    }
+    
+    .user-profile {
+        margin-top: 10px;
+    }
+    
+    .genre-section {
+        padding: 20px;
+    }
+    
+    .genre-section .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .see-all {
+        align-self: flex-start;
+    }
+    
+    .track-item {
+        grid-template-columns: 30px 1fr auto;
+        padding: 12px 15px;
+        gap: 10px;
+    }
+    
+    .track-duration {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .playlist-card-small {
+        flex-direction: column;
+    }
+    
+    .playlist-cover-small {
+        width: 100%;
+        height: 80px;
+    }
+}

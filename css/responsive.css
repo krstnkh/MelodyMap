@@ -1,0 +1,359 @@
+/* responsive.css - Адаптивные стили */
+
+/* Планшеты (768px - 1024px) */
+@media (max-width: 1024px) {
+    h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.8rem; }
+    
+    .hero {
+        padding-top: 80px;
+    }
+    
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr 2fr;
+    }
+    
+    .footer-links {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Мобильные (до 768px) */
+@media (max-width: 768px) {
+    :root {
+        --space-xl: 30px;
+        --space-xxl: 50px;
+    }
+    
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.3rem; }
+    
+    /* Навигация для мобильных */
+    .nav-menu {
+        position: fixed;
+        top: 60px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 60px);
+        background: var(--color-white);
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: var(--space-xl);
+        gap: var(--space-lg);
+        transition: left 0.3s ease;
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .nav-menu.active {
+        left: 0;
+    }
+    
+    .menu-toggle {
+        display: block;
+    }
+    
+    .menu-toggle.active i {
+        transform: rotate(90deg);
+    }
+    
+    /* Герой-секция */
+    .hero {
+        margin-top: 60px;
+        padding-top: 60px;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .hero-buttons .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    /* Сетки */
+    .genres-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: var(--space-md);
+    }
+     
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+    }
+    
+    /* CTA секция */
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .cta-buttons .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    /* Подвал */
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: var(--space-xl);
+    }
+    
+    .footer-links {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+    
+    /* Секция "О проекте" */
+    .about-stats {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .stat {
+        flex: 1;
+        min-width: 120px;
+    }
+}
+
+/* Маленькие мобильные (до 480px) */
+@media (max-width: 480px) {
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.3rem; }
+    
+    .container {
+        padding: 0 var(--space-sm);
+    }
+    
+    .section {
+        padding: var(--space-xl) 0;
+    }
+    
+    .genres-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .genre-card {
+        padding: var(--space-md);
+    }
+    
+    .feature-card {
+        padding: var(--space-lg);
+    }
+    
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .btn-large {
+        padding: 12px 24px;
+        font-size: 1rem;
+    }
+    
+    .footer-bottom p {
+        font-size: 0.8rem;
+    }
+}
+/* ===== АДАПТИВНОСТЬ ДЛЯ ФОРМЫ РЕГИСТРАЦИИ ===== */
+
+/* Планшеты (768px - 1024px) */
+@media (max-width: 1024px) {
+    .registration-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .form-column {
+        position: static;
+    }
+    
+    .welcome-title {
+        font-size: 2rem;
+    }
+    
+    .form-wrapper {
+        padding: 30px;
+    }
+    
+    .welcome-card {
+        padding: 30px;
+    }
+}
+
+/* Мобильные (до 768px) */
+@media (max-width: 768px) {
+    /* Для формы регистрации */
+    .registration-layout .container {
+        padding: 0 15px;
+    }
+    
+    .registration-layout .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .registration-layout .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .welcome-card,
+    .form-wrapper {
+        padding: 25px;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    
+    .social-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .guarantees {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .account-type-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+    
+    .type-content h4 {
+        font-size: 1.1rem;
+        margin-bottom: 5px;
+    }
+    
+    .type-content p {
+        font-size: 0.8rem;
+    }
+    
+    .account-type-selector {
+        grid-template-columns: 1fr;
+    }
+    
+    #successModal .modal-content {
+        padding: 30px 20px;
+        margin: 0 15px;
+    }
+    
+    .modal-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .modal-actions .btn {
+        width: 100%;
+    }
+}
+
+/* Маленькие мобильные (до 480px) */
+@media (max-width: 480px) {
+    .welcome-card,
+    .form-wrapper {
+        padding: 20px;
+    }
+    
+    .welcome-title {
+        font-size: 1.6rem;
+    }
+    
+    .form-title {
+        font-size: 1.5rem;
+    }
+    
+    .feature-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+        padding: 20px;
+    }
+    
+    .feature-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+    
+    .feature-content h3 {
+        font-size: 1rem;
+    }
+    
+    .feature-content p {
+        font-size: 0.85rem;
+    }
+    
+    .account-type-card {
+        padding: 12px;
+    }
+    
+    .type-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+    
+    .form-input {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+    
+    .genre-tags {
+        justify-content: center;
+    }
+    
+    .genre-tag span {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .testimonial {
+        padding: 20px;
+    }
+    
+    .testimonial-content p {
+        font-size: 0.9rem;
+    }
+    
+    .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .guarantee {
+        font-size: 0.8rem;
+    }
+    
+    .guarantee i {
+        font-size: 14px;
+    }
+}
