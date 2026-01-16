@@ -226,6 +226,10 @@
         text-align: center;
     }
     
+    .social-buttons {
+        grid-template-columns: 1fr;
+    }
+    
     .guarantees {
         flex-direction: column;
         gap: 15px;
