@@ -458,31 +458,6 @@ a:hover {
     color: #84CEEB;
 }
 
-.social-icons {
-    display: flex;
-    gap: 10px;
-}
-
-.social-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    text-decoration: none;
-}
-
-.social-icon:nth-child(1) { background-color: #5680E9; }
-.social-icon:nth-child(2) { background-color: #5AB9EA; }
-.social-icon:nth-child(3) { background-color: #8860D0; }
-.social-icon:nth-child(4) { background-color: #84CEEB; }
-
-.social-icon:hover {
-    transform: translateY(-5px);
-}
-
 .footer-bottom {
     text-align: center;
     padding-top: 40px;
