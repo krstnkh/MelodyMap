@@ -570,10 +570,12 @@
 
 .genres-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    margin-bottom: 50px;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+    justify-items: center;
 }
+
 
 .genre-card {
     background: white;
@@ -647,26 +649,22 @@
     justify-content: center;
 }
 
+/* Кнопка "Изучить" в карточках жанров */
 .genre-btn {
+    background-color: rgba(86, 128, 233, 0.1);
+    color: #5680E9;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: 8px;
-    background: transparent;
-    color: var(--genre-color, #5680E9);
-    border: 2px solid var(--genre-color, #5680E9);
-    padding: 10px 20px;
-    border-radius: 25px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    font-size: 0.9rem;
-    margin-top: auto;
 }
 
 .genre-btn:hover {
-    background: var(--genre-color, #5680E9);
-    color: white;
+    background-color: rgba(86, 128, 233, 0.2);
     transform: translateX(5px);
 }
 
