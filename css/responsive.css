@@ -113,10 +113,6 @@
         gap: var(--space-xl);
     }
     
-    .social-icons {
-        justify-content: center;
-    }
-    
     /* Секция "О проекте" */
     .about-stats {
         flex-direction: row;
@@ -228,10 +224,6 @@
         flex-direction: column;
         gap: 20px;
         text-align: center;
-    }
-    
-    .social-buttons {
-        grid-template-columns: 1fr;
     }
     
     .guarantees {
