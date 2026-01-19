@@ -180,7 +180,7 @@
                 </div>
                 <h3>Поп</h3>
                 <p>Актуальные хиты и поп-классика</p>
-                <a href="search.html?genre=pop" class="genre-btn">
+                <a href="pop.html" class="genre-btn">
                     Изучить
                     <i class="fas fa-arrow-right"></i>
                 </a>
@@ -192,7 +192,7 @@
                 </div>
                 <h3>Хип-Хоп</h3>
                 <p>Рэп, трэп и хип-хоп культура</p>
-                <a href="search.html?genre=hiphop" class="genre-btn">
+                <a href="hiphop.html" class="genre-btn">
                     Изучить
                     <i class="fas fa-arrow-right"></i>
                 </a>
@@ -204,7 +204,7 @@
                 </div>
                 <h3>Рок</h3>
                 <p>От классического рока до альтернативы</p>
-                <a href="search.html?genre=rock" class="genre-btn">
+                <a href="rock.html" class="genre-btn">
                     Изучить
                     <i class="fas fa-arrow-right"></i>
                 </a>
@@ -217,7 +217,7 @@
                 </div>
                 <h3>Кантри</h3>
                 <p>Народная музыка США</p>
-                <a href="search.html?genre=country" class="genre-btn">
+                <a href="country.html" class="genre-btn">
                     Изучить
                     <i class="fas fa-arrow-right"></i>
                 </a>
@@ -229,7 +229,7 @@
                 </div>
                 <h3>Электроника</h3>
                 <p>EDM, хаус, техно и транс</p>
-                <a href="search.html?genre=electronic" class="genre-btn">
+                <a href="electronic.html" class="genre-btn">
                     Изучить
                     <i class="fas fa-arrow-right"></i>
                 </a>
@@ -241,7 +241,7 @@
                 </div>
                 <h3>R&B</h3>
                 <p>Ритм-энд-блюз и соул</p>
-                <a href="search.html?genre=rnb" class="genre-btn">
+                <a href="rnb.html" class="genre-btn">
                     Изучить
                     <i class="fas fa-arrow-right"></i>
                 </a>
@@ -254,7 +254,7 @@
                 </div>
                 <h3>Латино</h3>
                 <p>Латиноамериканская музыка</p>
-                <a href="search.html?genre=latin" class="genre-btn">
+                <a href="latin.html" class="genre-btn">
                     Изучить
                     <i class="fas fa-arrow-right"></i>
                 </a>
@@ -266,7 +266,7 @@
                 </div>
                 <h3>K-Pop</h3>
                 <p>Корейская поп-музыка</p>
-                <a href="search.html?genre=kpop" class="genre-btn">
+                <a href="kpop.html" class="genre-btn">
                     Изучить
                     <i class="fas fa-arrow-right"></i>
                 </a>
@@ -278,7 +278,7 @@
                 </div>
                 <h3>Инди</h3>
                 <p>Независимая музыка</p>
-                <a href="search.html?genre=indie" class="genre-btn">
+                <a href="indie.html" class="genre-btn">
                     Изучить
                     <i class="fas fa-arrow-right"></i>
                 </a>
@@ -291,7 +291,7 @@
                 </div>
                 <h3>Джаз</h3>
                 <p>Импровизация и сложные гармонии</p>
-                <a href="search.html?genre=jazz" class="genre-btn">
+                <a href="jazz.html" class="genre-btn">
                     Изучить
                     <i class="fas fa-arrow-right"></i>
                 </a>
@@ -303,7 +303,7 @@
                 </div>
                 <h3>Классика</h3>
                 <p>Академическая музыка</p>
-                <a href="search.html?genre=classical" class="genre-btn">
+                <a href="classical.html" class="genre-btn">
                     Изучить
                     <i class="fas fa-arrow-right"></i>
                 </a>
@@ -315,7 +315,7 @@
                 </div>
                 <h3>Металл</h3>
                 <p>Тяжелая гитарная музыка</p>
-                <a href="search.html?genre=metal" class="genre-btn">
+                <a href="metal.html" class="genre-btn">
                     Изучить
                     <i class="fas fa-arrow-right"></i>
                 </a>
@@ -328,7 +328,7 @@
                 </div>
                 <h3>Регги</h3>
                 <p>Ямайская музыкальная форма</p>
-                <a href="search.html?genre=reggae" class="genre-btn">
+                <a href="reggae.html" class="genre-btn">
                     Изучить
                     <i class="fas fa-arrow-right"></i>
                 </a>
@@ -336,11 +336,11 @@
             
             <div class="genre-card" data-genre="blues">
                 <div class="genre-icon">
-                    <i class="fa-solid fa-road"></i>
+                    <i class="fas fa-guitar"></i>
                 </div>
                 <h3>Блюз</h3>
                 <p>Афроамериканская народная музыка</p>
-                <a href="search.html?genre=blues" class="genre-btn">
+                <a href="blues.html" class="genre-btn">
                     Изучить
                     <i class="fas fa-arrow-right"></i>
                 </a>
@@ -455,11 +455,84 @@
                 // Можно добавить редирект на страницу входа
                 // window.location.href = 'login.html';
             }
+            
+            // Переход к жанрам при клике на кнопки "Изучить"
+            const genreCards = document.querySelectorAll('.genre-card[data-genre]');
+            genreCards.forEach(card => {
+                // Делаем кликабельной всю карточку
+                card.addEventListener('click', function(e) {
+                    // Проверяем, не кликнули ли на кнопку внутри карточки
+                    if (!e.target.closest('.genre-btn')) {
+                        const genre = card.getAttribute('data-genre');
+                        goToGenrePage(genre);
+                    }
+                });
+            });
+            
+            function goToGenrePage(genreId) {
+                // Маппинг ID жанров на названия файлов
+                const genreFiles = {
+                    'pop': 'pop.html',
+                    'hiphop': 'hiphop.html',
+                    'rock': 'rock.html',
+                    'country': 'country.html',
+                    'electronic': 'electronic.html',
+                    'rnb': 'rnb.html',
+                    'latin': 'latin.html',
+                    'kpop': 'kpop.html',
+                    'indie': 'indie.html',
+                    'jazz': 'jazz.html',
+                    'classical': 'classical.html',
+                    'metal': 'metal.html',
+                    'reggae': 'reggae.html',
+                    'blues': 'blues.html'
+                };
+                
+                const fileName = genreFiles[genreId];
+                if (fileName) {
+                    console.log(`Переход к жанру ${genreId}: ${fileName}`);
+                    window.location.href = fileName;
+                } else {
+                    console.warn(`Файл для жанра ${genreId} не найден`);
+                    // Показываем уведомление
+                    showNotification(`Страница для жанра находится в разработке`, 'info');
+                }
+            }
+            
+            function showNotification(message, type = 'info') {
+                const notification = document.getElementById('notification');
+                if (notification) {
+                    notification.textContent = message;
+                    notification.className = `notification ${type}`;
+                    notification.style.display = 'block';
+                    
+                    setTimeout(() => {
+                        notification.style.display = 'none';
+                    }, 3000);
+                }
+            }
+            
+            // Проверка наличия файлов жанров (отладка)
+            console.log('Проверка наличия файлов жанров...');
+            const genresToCheck = ['pop', 'rock', 'hiphop', 'blues'];
+            
+            // Асинхронная проверка
+            async function checkGenreFiles() {
+                for (const genre of genresToCheck) {
+                    const fileName = genreFiles[genre] || `${genre}.html`;
+                    try {
+                        const response = await fetch(fileName, { method: 'HEAD' });
+                        console.log(`${fileName}: ${response.ok ? '✓ найден' : '✗ не найден'}`);
+                    } catch (error) {
+                        console.log(`${fileName}: ✗ не найден (${error.message})`);
+                    }
+                }
+            }
+            
+            // Запускаем проверку
+            setTimeout(checkGenreFiles, 1000);
         });
-    </script>
-    
-    <!-- ДОБАВЛЕННЫЙ ОТЛАДОЧНЫЙ КОД (в конце body) -->
-    <script>
+        
         // Отладочная информация
         console.log('=== ПРОВЕРКА ХРАНИЛИЩА ===');
         console.log('melodymap_user:', localStorage.getItem('melodymap_user'));
