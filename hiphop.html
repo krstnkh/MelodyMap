@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хип-Хоп / Рэп | MelodyMap</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/music.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-music"></i>
+                    <span>MelodyMap</span>
+                </a>
+                
+                <div class="nav-menu">
+                    <a href="music.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>Главная</span>
+                    </a>
+                    <a href="search.html" class="nav-link">
+                        <i class="fas fa-search"></i>
+                        <span>Поиск</span>
+                    </a>
+                    <a href="library.html" class="nav-link">
+                        <i class="fas fa-book"></i>
+                        <span>Медиатека</span>
+                    </a>
+                    
+                    <div class="user-profile" id="userProfile">
+                        <div class="user-avatar" id="userAvatar">Ф</div>
+                        <span class="user-name" id="userName">Фиксик</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="genre-page">
+        <div class="container">
+            <div class="genre-header" id="genreHeader">
+                <div class="genre-icon-large" id="genreIcon">
+                    <i class="fas fa-microphone-alt"></i>
+                </div>
+                <h1 id="genreTitle">Хип-Хоп / Рэп</h1>
+                <p class="genre-subtitle" id="genreSubtitle">Ритм улиц, где каждый бит рассказывает историю</p>
+            </div>
+            
+            <div class="genre-content">
+                <div class="genre-description" id="genreDescription"></div>
+                
+                <div class="video-section">
+                    <h2>Видео о хип-хопе</h2>
+                    <div class="video-container" id="videoContainer"></div>
+                </div>
+                
+                <section class="community-section">
+                    <div class="container">
+                        <div class="currency-display">
+                            <div class="currency-card">
+                                <div class="currency-icon">
+                                    <i class="fas fa-coins"></i>
+                                </div>
+                                <div class="currency-info">
+                                    <h3>Ваш баланс</h3>
+                                    <div class="currency-balance">0 ♫</div>
+                                    <p>Мелодикоины — валюта MelodyMap</p>
+                                </div>
+                            </div>
+                            <div class="currency-actions">
+                                <button class="btn btn-primary" onclick="showShop()">
+                                    <i class="fas fa-shopping-cart"></i> Магазин
+                                </button>
+                                <button class="btn btn-secondary" onclick="showAchievements()">
+                                    <i class="fas fa-trophy"></i> Достижения
+                                </button>
+                                <button class="btn btn-secondary" id="backToDiscussion" onclick="showDiscussion()">
+                                    <i class="fas fa-comments"></i> К обсуждениям
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="discussion-section">
+                            <div class="section-header">
+                                <h2>Обсуждение хип-хопа</h2>
+                                <p>Делитесь интересными фактами, задавайте вопросы, общайтесь с единомышленниками!</p>
+                            </div>
+                            
+                            <div class="chat-container">
+                                <div class="chat-messages" id="chatMessages"></div>
+                                
+                                <div class="chat-input">
+                                    <input type="text" id="chatInput" placeholder="Напишите сообщение..." maxlength="500">
+                                    <button class="btn btn-primary" onclick="sendChatMessage()">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="chat-rules">
+                                    <small><i class="fas fa-info-circle"></i> За каждое сообщение вы получаете 3 ♫</small>
+                                    <small><i class="fas fa-star"></i> Самые популярные сообщения попадают в топ</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="battles-section">
+                            <div class="section-header">
+                                <h2>Музыкальные батлы по хип-хопу</h2>
+                                <p>Участвуйте в соревнованиях, голосуйте за лучшие треки, зарабатывайте награды!</p>
+                            </div>
+                            
+                            <div class="battle-cards" id="battleCards"></div>
+                            
+                            <div class="battle-actions">
+                                <button class="btn btn-primary btn-large" onclick="createNewBattle()">
+                                    <i class="fas fa-plus"></i> Создать новый батл
+                                </button>
+                                <button class="btn btn-secondary" onclick="showBattleRules()">
+                                    <i class="fas fa-question-circle"></i> Как это работает?
+                                </button>
+                            </div>
+                            
+                            <div class="battle-rewards">
+                                <h3>Награды за участие:</h3>
+                                <div class="rewards-grid">
+                                    <div class="reward">
+                                        <i class="fas fa-medal"></i>
+                                        <p><strong>Участие:</strong> +10 ♫</p>
+                                    </div>
+                                    <div class="reward">
+                                        <i class="fas fa-trophy"></i>
+                                        <p><strong>Победа:</strong> +50 ♫ + достижение</p>
+                                    </div>
+                                    <div class="reward">
+                                        <i class="fas fa-vote-yea"></i>
+                                        <p><strong>Голос:</strong> +5 ♫ за каждый голос</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="shop-section" id="shopSection" style="display: none;">
+                            <div class="section-header">
+                                <h2>Магазин MelodyMap</h2>
+                                <p>Потратьте мелодикоины на эксклюзивный контент и бонусы</p>
+                            </div>
+                            
+                            <div class="shop-items" id="shopItems"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal" id="battleModal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeBattleModal()">&times;</span>
+            <div id="battleModalContent"></div>
+        </div>
+    </div>
+
+    <script src="js/genre-system.js"></script>
+    <script src="js/genre-page.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
