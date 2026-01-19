@@ -14,6 +14,319 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Единый стиль для всех модальных окон */
+        .melodymap-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10001;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .melodymap-modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .melodymap-modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 20px;
+            padding: 35px;
+            max-width: 550px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            transform: translateY(30px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .melodymap-modal.show .melodymap-modal-content {
+            transform: translateY(0) scale(1);
+        }
+        
+        .melodymap-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(86, 128, 233, 0.3);
+        }
+        
+        .melodymap-modal-title {
+            color: #fff;
+            font-size: 1.8rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .melodymap-modal-close {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+        
+        .melodymap-modal-close:hover {
+            background: rgba(229, 69, 96, 0.8);
+            transform: rotate(90deg);
+        }
+        
+        .melodymap-modal-body {
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        
+        .melodymap-modal-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border-left: 4px solid;
+        }
+        
+        .melodymap-modal-section.join {
+            border-left-color: #4CAF50;
+            background: rgba(76, 175, 80, 0.08);
+        }
+        
+        .melodymap-modal-section.vote {
+            border-left-color: #FFD166;
+            background: rgba(255, 209, 102, 0.08);
+        }
+        
+        .melodymap-modal-section.rewards {
+            border-left-color: #E94560;
+            background: rgba(233, 69, 96, 0.08);
+        }
+        
+        .melodymap-modal-section h3 {
+            color: #fff;
+            margin: 0 0 15px 0;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .melodymap-modal-section ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .melodymap-modal-section li {
+            margin-bottom: 10px;
+            padding-left: 5px;
+        }
+        
+        .melodymap-modal-section li strong {
+            color: #fff;
+        }
+        
+        .melodymap-modal-tip {
+            background: rgba(86, 128, 233, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border: 1px solid rgba(86, 128, 233, 0.3);
+        }
+        
+        .melodymap-modal-tip h4 {
+            color: #5680E9;
+            margin: 0 0 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .melodymap-modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .melodymap-modal-btn {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+        
+        .melodymap-modal-btn.primary {
+            background: linear-gradient(135deg, #5680E9 0%, #8860D0 100%);
+            color: white;
+        }
+        
+        .melodymap-modal-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .melodymap-modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Стиль для окна предложения трека */
+        .track-form {
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #fff;
+            margin-bottom: 8px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid rgba(86, 128, 233, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #5680E9;
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 0 3px rgba(86, 128, 233, 0.2);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        /* Уведомления */
+        .melodymap-notification {
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 16px 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 10000;
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            max-width: 350px;
+            border-left: 5px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .melodymap-notification.show {
+            transform: translateX(0);
+        }
+        
+        .melodymap-notification i {
+            font-size: 1.3rem;
+        }
+        
+        .melodymap-notification.success {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+        }
+        
+        .melodymap-notification.info {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+        }
+        
+        .melodymap-notification.warning {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+        }
+        
+        /* Анимация плавной прокрутки */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Дополнительные стили */
+        .join-battle-btn.joined {
+            background: #28a745;
+            cursor: not-allowed;
+        }
+        
+        .join-battle-btn.joined:hover {
+            background: #28a745;
+            transform: none;
+        }
+        
+        .like-btn.liked {
+            color: #e94560;
+        }
+        
+        .video-placeholder {
+            background: linear-gradient(135deg, #3A506B 0%, #1C2541 100%);
+            border-radius: 12px;
+            padding: 60px 20px;
+            text-align: center;
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+        }
+        
+        .video-placeholder .placeholder-content i {
+            font-size: 48px;
+            color: rgba(255, 255, 255, 0.3);
+            margin-bottom: 15px;
+        }
+        
+        .video-placeholder .placeholder-content h3 {
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .video-placeholder .placeholder-content p {
+            color: #aaa;
+        }
+    </style>
 </head>
 <body>
     <header class="header">
@@ -55,19 +368,66 @@
     <main class="genre-page">
         <div class="container">
             <div class="genre-header" id="genreHeader">
-                <div class="genre-icon-large" id="genreIcon">
-                    <i class="fas fa-guitar"></i>
-                </div>
+                <div class="genre-icon-large" id="genreIcon" style="opacity: 0.9; filter: brightness(1.3);">
+    <i class="fas fa-guitar" style="color: #8860D0; text-shadow: 0 0 20px rgba(136, 96, 208, 0.7); font-size: 1.2em;"></i>
+</div>
                 <h1 id="genreTitle">Блюз</h1>
                 <p class="genre-subtitle" id="genreSubtitle">Музыка сердца, где "синие ноты" сплетают боль и радость</p>
             </div>
             
             <div class="genre-content">
-                <div class="genre-description" id="genreDescription"></div>
+                <div class="genre-description" id="genreDescription">
+                    <h2>О блюзе</h2>
+                    <p><strong>Блюз</strong> — это музыка сердца, где "синие ноты" сплетают боль и радость, словно ветер над Миссисипи, шепчущий о жизни.</p>
+                    
+                    <p>Рожденный в конце XIX века в афроамериканских общинах Юга США, блюз вырос из духовных песен и рабочих гимн, став криком души рабов и их потомков.</p>
+                    
+                    <h3>Современный блюз</h3>
+                    <p>В 2025 году он горит, смешивая рок и соул, но храня свою правду. Christone "Kingfish" Ingram и Shemekia Copeland задают тон, а "Bad Like Me" — хит жанра.</p>
+                    
+                    <h3>Блюз в России</h3>
+                    <p>В России Юрий Наумов и Алексей Белов несут блюзовую традицию. Включите блюз и ощутите, как он касается вашей души. Блюз — это музыка, что исцеляет раны и дарит надежду.</p>
+                    
+                    <div class="characteristics-grid">
+                        <div class="characteristic">
+                            <i class="fas fa-heart-broken"></i>
+                            <h4>Эмоция</h4>
+                            <p>Выражение печали, тоски, надежды</p>
+                        </div>
+                        <div class="characteristic">
+                            <i class="fas fa-code"></i>
+                            <h4>12-тактовый блюз</h4>
+                            <p>Классическая аккордовая прогрессия</p>
+                        </div>
+                        <div class="characteristic">
+                            <i class="fas fa-slide"></i>
+                            <h4>Блюзовые ноты</h4>
+                            <p>Пониженные III, V и VII ступени</p>
+                        </div>
+                        <div class="characteristic">
+                            <i class="fas fa-comment"></i>
+                            <h4>Call and Response</h4>
+                            <p>Диалог между голосом и инструментом</p>
+                        </div>
+                    </div>
+                    
+                    <div class="fun-fact">
+                        <i class="fas fa-lightbulb"></i>
+                        <p><strong>Забавный факт:</strong> "Blue notes" — от термина "blue devils" (депрессия), а W.C. Handy назван "отцом блюза".</p>
+                    </div>
+                </div>
                 
                 <div class="video-section">
                     <h2>Видео о блюзе</h2>
-                    <div class="video-container" id="videoContainer"></div>
+                    <div class="video-container" id="videoContainer">
+                        <div class="video-placeholder">
+                            <div class="placeholder-content">
+                                <i class="fas fa-video"></i>
+                                <h3>Видео о блюзе</h3>
+                                <p>Здесь будет видео о блюзовой музыке</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 
                 <section class="community-section">
@@ -79,7 +439,7 @@
                                 </div>
                                 <div class="currency-info">
                                     <h3>Ваш баланс</h3>
-                                    <div class="currency-balance">0 ♫</div>
+                                    <div class="currency-balance" id="currencyBalance">0 ♫</div>
                                     <p>Мелодикоины — валюта MelodyMap</p>
                                 </div>
                             </div>
@@ -90,24 +450,26 @@
                                 <button class="btn btn-secondary" onclick="showAchievements()">
                                     <i class="fas fa-trophy"></i> Достижения
                                 </button>
-                                <button class="btn btn-secondary" id="backToDiscussion" onclick="showDiscussion()">
+                                <button class="btn btn-secondary" onclick="scrollToDiscussion()">
                                     <i class="fas fa-comments"></i> К обсуждениям
                                 </button>
                             </div>
                         </div>
                         
-                        <div class="discussion-section">
+                        <div class="discussion-section" id="discussionSection">
                             <div class="section-header">
                                 <h2>Обсуждение блюза</h2>
                                 <p>Делитесь интересными фактами, задавайте вопросы, общайтесь с единомышленниками!</p>
                             </div>
                             
                             <div class="chat-container">
-                                <div class="chat-messages" id="chatMessages"></div>
+                                <div class="chat-messages" id="chatMessages">
+                                    <!-- Сообщения будут загружены из localStorage -->
+                                </div>
                                 
                                 <div class="chat-input">
                                     <input type="text" id="chatInput" placeholder="Напишите сообщение..." maxlength="500">
-                                    <button class="btn btn-primary" onclick="sendChatMessage()">
+                                    <button class="btn btn-primary" id="sendMessageBtn">
                                         <i class="fas fa-paper-plane"></i>
                                     </button>
                                 </div>
@@ -125,10 +487,62 @@
                                 <p>Участвуйте в соревнованиях, голосуйте за лучшие треки, зарабатывайте награды!</p>
                             </div>
                             
-                            <div class="battle-cards" id="battleCards"></div>
+                            <div class="battle-cards" id="battleCards">
+                                <!-- Батл 1: Всегда показываем -->
+                                <div class="battle-card" data-battle-id="blues_battle_1" data-battle-title="Лучшая блюзовая баллада">
+                                    <div class="battle-header">
+                                        <div class="battle-title">Лучшая блюзовая баллада</div>
+                                        <div class="battle-status active">Активен</div>
+                                    </div>
+                                    <div class="battle-info">Выберите самую душевную блюзовую балладу всех времен</div>
+                                    <div class="battle-details">
+                                        <div class="detail">
+                                            <i class="fas fa-users"></i>
+                                            <span>24 участника</span>
+                                        </div>
+                                        <div class="detail">
+                                            <i class="fas fa-clock"></i>
+                                            <span>Осталось: 15ч 30м</span>
+                                        </div>
+                                        <div class="detail">
+                                            <i class="fas fa-coins"></i>
+                                            <span>Награда: 100 ♫</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary join-battle-btn">
+                                        <i class="fas fa-sign-in-alt"></i> Присоединиться
+                                    </button>
+                                </div>
+                                
+                                <!-- Батл 2: Всегда показываем -->
+                                <div class="battle-card" data-battle-id="blues_battle_2" data-battle-title="Король электрического блюза">
+                                    <div class="battle-header">
+                                        <div class="battle-title">Король электрического блюза</div>
+                                        <div class="battle-status active">Активен</div>
+                                    </div>
+                                    <div class="battle-info">Кто лучший гитарист в истории электрического блюза?</div>
+                                    <div class="battle-details">
+                                        <div class="detail">
+                                            <i class="fas fa-users"></i>
+                                            <span>18 участников</span>
+                                        </div>
+                                        <div class="detail">
+                                            <i class="fas fa-clock"></i>
+                                            <span>Осталось: 8ч 45м</span>
+                                        </div>
+                                        <div class="detail">
+                                            <i class="fas fa-coins"></i>
+                                            <span>Награда: 150 ♫</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary join-battle-btn">
+                                        <i class="fas fa-sign-in-alt"></i> Присоединиться
+                                    </button>
+                                </div>
+                            </div>
                             
                             <div class="battle-actions">
-                                <button class="btn btn-secondary" onclick="showBattleRules()">
+                                <button class="btn btn-secondary" id="showBattleRulesBtn">
                                     <i class="fas fa-question-circle"></i> Как это работает?
                                 </button>
                             </div>
@@ -158,7 +572,31 @@
                                 <p>Потратьте мелодикоины на эксклюзивный контент и бонусы</p>
                             </div>
                             
-                            <div class="shop-items" id="shopItems"></div>
+                            <div class="shop-items" id="shopItems">
+                                <!-- Примерные товары -->
+                                <div class="shop-item">
+                                    <div class="item-icon">
+                                        <i class="fas fa-headphones"></i>
+                                    </div>
+                                    <h3 class="item-name">Премиум доступ</h3>
+                                    <p class="item-description">Полный доступ ко всем функциям на месяц</p>
+                                    <div class="item-price">500 ♫</div>
+                                    <button class="btn btn-disabled">
+                                        <i class="fas fa-shopping-cart"></i> Недостаточно
+                                    </button>
+                                </div>
+                                <div class="shop-item">
+                                    <div class="item-icon">
+                                        <i class="fas fa-crown"></i>
+                                    </div>
+                                    <h3 class="item-name">Эксклюзивная иконка</h3>
+                                    <p class="item-description">Особая иконка профиля</p>
+                                    <div class="item-price">250 ♫</div>
+                                    <button class="btn btn-disabled">
+                                        <i class="fas fa-shopping-cart"></i> Недостаточно
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -166,105 +604,807 @@
         </div>
     </main>
 
-    <div class="modal" id="battleModal" style="display: none;">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closeBattleModal()">&times;</span>
-            <div id="battleModalContent"></div>
+    <!-- Модальное окно правил -->
+    <div class="melodymap-modal" id="rulesModal">
+        <div class="melodymap-modal-content">
+            <div class="melodymap-modal-header">
+                <h2 class="melodymap-modal-title">
+                    <i class="fas fa-book"></i>
+                    Правила музыкальных батлов
+                </h2>
+                <button class="melodymap-modal-close" id="closeRulesModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="melodymap-modal-body">
+                <div class="melodymap-modal-section join">
+                    <h3>
+                        <i class="fas fa-sign-in-alt"></i>
+                        1. КАК УЧАСТВОВАТЬ
+                    </h3>
+                    <ul>
+                        <li><strong>Нажмите "Присоединиться"</strong> к любому активному батлу</li>
+                        <li><strong>Предложите свой трек</strong> для голосования в открывшейся форме</li>
+                        <li><strong>Пригласите друзей</strong> поддержать вас, поделившись ссылкой</li>
+                    </ul>
+                </div>
+                
+                <div class="melodymap-modal-section vote">
+                    <h3>
+                        <i class="fas fa-vote-yea"></i>
+                        2. ГОЛОСОВАНИЕ
+                    </h3>
+                    <ul>
+                        <li><strong>Голосовать могут все</strong> зарегистрированные пользователи</li>
+                        <li><strong>За каждый голос</strong> вы получаете <strong class="coin">5 ♫</strong></li>
+                        <li><strong>Можно голосовать</strong> за несколько участников</li>
+                        <li><strong>Свои треки нельзя</strong> лайкать самим</li>
+                    </ul>
+                </div>
+                
+                <div class="melodymap-modal-section rewards">
+                    <h3>
+                        <i class="fas fa-medal"></i>
+                        3. НАГРАДЫ
+                    </h3>
+                    <ul>
+                        <li><strong>Участие в батле:</strong> <span class="coin">+10 ♫</span></li>
+                        <li><strong>Победа в батле:</strong> <span class="coin">+50 ♫</span> + достижение</li>
+                        <li><strong>Каждый голос за ваш трек:</strong> <span class="coin">+5 ♫</span></li>
+                        <li><strong>Голосование за других:</strong> <span class="coin">+5 ♫</span> за каждый голос</li>
+                    </ul>
+                </div>
+                
+                <div class="melodymap-modal-tip">
+                    <h4>
+                        <i class="fas fa-lightbulb"></i>
+                        Советы для победы
+                    </h4>
+                    <p>• Выбирайте популярные и качественные треки</p>
+                    <p>• Интересно описывайте, почему трек особенный</p>
+                    <p>• Активно приглашайте друзей голосовать</p>
+                    <p>• Участвуйте в обсуждениях, чтобы привлечь внимание</p>
+                </div>
+                
+                <div class="melodymap-modal-actions">
+                    <button class="melodymap-modal-btn secondary" id="understandRulesBtn">
+                        <i class="fas fa-check"></i>
+                        Понятно
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 
-    <script src="js/genre-system.js"></script>
-    <script src="js/genre-page.js"></script>
-    
-    <script>
-    // Данные для блюза
-    const genreData = {
-        title: 'Блюз',
-        subtitle: 'Музыка сердца, где "синие ноты" рассказывают о боли и радости',
-        icon: 'fa-guitar',
-        color: '#3A506B',
-        description: `
-            <h2>Музыка, что исцеляет раны и дарит надежду</h2>
-            <p>Блюз — это музыка сердца, где "синие ноты" рассказывают о боли и радости, сплетают боль и радость, словно ветер над Миссисипи, шепчущий о жизни.</p>
-            
-            <h3>Корни блюза</h3>
-            <p>Рожденный в конце XIX века в афроамериканских общинах Юга США, блюз вырос из духовных песен и рабочих гимнов, став криком души рабов и их потомков.</p>
-            
-            <h3>Современный блюз</h3>
-            <p>В 2025 году он горит, смешивая рок и соул, но храня свою правду. Christone "Kingfish" Ingram и Shemekia Copeland задают тон, а "Bad Like Me" — хит жанра.</p>
-            
-            <h3>Блюз в России</h3>
-            <p>В России Юрий Наумов и Алексей Белов несут блюзовую традицию. Включите блюз и ощутите, как он касается вашей души. Блюз — это музыка, что исцеляет раны и дарит надежду.</p>
-            
-            <div class="characteristics-grid">
-                <div class="characteristic">
-                    <i class="fas fa-heart-broken"></i>
-                    <h4>Эмоция</h4>
-                    <p>Выражение печали, тоски, надежды</p>
-                </div>
-                <div class="characteristic">
-                    <i class="fas fa-code"></i>
-                    <h4>12-тактовый блюз</h4>
-                    <p>Классическая аккордовая прогрессия</p>
-                </div>
-                <div class="characteristic">
-                    <i class="fas fa-slide"></i>
-                    <h4>Блюзовые ноты</h4>
-                    <p>Пониженные III, V и VII ступени</p>
-                </div>
-                <div class="characteristic">
-                    <i class="fas fa-comment"></i>
-                    <h4>Call and Response</h4>
-                    <p>Диалог между голосом и инструментом</p>
-                </div>
+    <!-- Модальное окно предложения трека -->
+    <div class="melodymap-modal" id="trackModal">
+        <div class="melodymap-modal-content">
+            <div class="melodymap-modal-header">
+                <h2 class="melodymap-modal-title">
+                    <i class="fas fa-music"></i>
+                    Предложите свой трек
+                </h2>
+                <button class="melodymap-modal-close" id="closeTrackModal">
+                    <i class="fas fa-times"></i>
+                </button>
             </div>
             
-            <div class="fun-fact">
-                <i class="fas fa-lightbulb"></i>
-                <p><strong>Забавный факт:</strong> "Blue notes" — от термина "blue devils" (депрессия), а W.C. Handy назван "отцом блюза".</p>
+            <div class="melodymap-modal-body">
+                <div class="battle-info-card">
+                    <h3 id="modalBattleTitle">Лучшая блюзовая баллада</h3>
+                    <p id="modalBattleDescription">Выберите самую душевную блюзовую балладу всех времен</p>
+                </div>
+                
+                <div class="track-form">
+                    <div class="form-group">
+                        <label for="trackName">
+                            <i class="fas fa-headphones"></i>
+                            Название трека
+                        </label>
+                        <input type="text" id="trackName" placeholder="Например: Stormy Monday - T-Bone Walker" maxlength="100">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="trackArtist">
+                            <i class="fas fa-user"></i>
+                            Исполнитель
+                        </label>
+                        <input type="text" id="trackArtist" placeholder="Например: B.B. King" maxlength="50">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="trackReason">
+                            <i class="fas fa-comment"></i>
+                            Почему этот трек должен победить?
+                        </label>
+                        <textarea id="trackReason" placeholder="Расскажите, почему этот трек достоин победы в батле..." rows="4" maxlength="300"></textarea>
+                    </div>
+                </div>
+                
+                <div class="melodymap-modal-tip">
+                    <h4>
+                        <i class="fas fa-lightbulb"></i>
+                        Советы для успеха
+                    </h4>
+                    <p>• Выбирайте известные и любимые треки</p>
+                    <p>• Объясните, почему трек особенный</p>
+                    <p>• Пригласите друзей проголосовать за вас</p>
+                </div>
+                
+                <div class="melodymap-modal-actions">
+                    <button class="melodymap-modal-btn secondary" id="cancelTrackBtn">
+                        <i class="fas fa-times"></i>
+                        Отмена
+                    </button>
+                    <button class="melodymap-modal-btn primary" id="submitTrackBtn">
+                        <i class="fas fa-check"></i>
+                        Отправить трек
+                    </button>
+                </div>
             </div>
-        `
-    };
+        </div>
+    </div>
 
-    // Обновляем страницу при загрузке
-    document.addEventListener('DOMContentLoaded', function() {
-        // Обновляем заголовок
-        document.title = `${genreData.title} | MelodyMap`;
+    <script>
+        // Ключи для localStorage
+        const STORAGE_KEYS = {
+            COINS: 'melodymap_blues_coins',
+            CHAT: 'melodymap_blues_chat',
+            PARTICIPATED_BATTLES: 'melodymap_blues_participated_battles'
+        };
         
-        // Обновляем шапку
-        const genreIcon = document.getElementById('genreIcon');
-        const genreTitle = document.getElementById('genreTitle');
-        const genreSubtitle = document.getElementById('genreSubtitle');
-        const genreDescription = document.getElementById('genreDescription');
+        let currentBattleId = null;
+        let currentBattleTitle = null;
+        let currentBattleDescription = null;
         
-        if (genreIcon) {
-            genreIcon.innerHTML = `<i class="fas ${genreData.icon}"></i>`;
-            if (genreData.color) {
-                genreIcon.style.backgroundColor = genreData.color;
+        // Инициализация чата с начальными сообщениями
+        const INITIAL_MESSAGES = [
+            {
+                id: 1,
+                userId: 'system',
+                username: 'MelodyMap',
+                message: 'Добро пожаловать в обсуждение блюза! Здесь вы можете делиться интересными фактами, задавать вопросы и общаться с другими любителями музыки.',
+                timestamp: '10:30',
+                likes: 15
+            },
+            {
+                id: 2,
+                userId: 'expert',
+                username: 'Музыкальный эксперт',
+                message: 'Знаете ли вы, что блюз оказал огромное влияние на развитие рок-н-ролла, джаза и даже поп-музыки?',
+                timestamp: '09:45',
+                likes: 8
+            },
+            {
+                id: 3,
+                userId: 'blues_fan',
+                username: 'Гитарист_Алексей',
+                message: 'Кто-нибудь знает хорошие современные блюз-группы? Особенно интересует российская сцена.',
+                timestamp: '11:20',
+                likes: 5
+            },
+            {
+                id: 4,
+                userId: 'music_history',
+                username: 'Историк музыки',
+                message: 'Интересный факт: "Блюзовые ноты" - это пониженные 3-я, 5-я и 7-я ступени мажорной гаммы. Они создают тот самый "грустный" звук.',
+                timestamp: '12:15',
+                likes: 12
+            },
+            {
+                id: 5,
+                userId: 'beginner',
+                username: 'Начинающий музыкант',
+                message: 'Посоветуйте, с каких песен начать знакомство с блюзом для новичка?',
+                timestamp: '13:40',
+                likes: 3
+            },
+            {
+                id: 6,
+                userId: 'collector',
+                username: 'Винтажный_коллекционер',
+                message: 'Только что нашел оригинальную пластинку Роберта Джонсона 1937 года! Состояние отличное.',
+                timestamp: '14:50',
+                likes: 18
+            },
+            {
+                id: 7,
+                userId: 'teacher',
+                username: 'Учитель_гитары',
+                message: 'Для тех, кто хочет научиться играть блюз: начинайте с 12-тактовой прогрессии и простых риффов. Главное - чувство!',
+                timestamp: '15:30',
+                likes: 9
+            },
+            {
+                id: 8,
+                userId: 'festival',
+                username: 'Организатор_фестивалей',
+                message: 'В этом году у нас будет большой блюзовый фестиваль в Москве. Кто планирует посетить?',
+                timestamp: '16:10',
+                likes: 6
+            },
+            {
+                id: 9,
+                userId: 'radio_host',
+                username: 'Ди-джей_Макс',
+                message: 'Каждую пятницу в 20:00 веду рубрику "Вечерний блюз" на радио. Предлагайте треки для следующего выпуска!',
+                timestamp: '17:25',
+                likes: 7
             }
-        }
+        ];
         
-        if (genreTitle) genreTitle.textContent = genreData.title;
-        if (genreSubtitle) genreSubtitle.textContent = genreData.subtitle;
-        if (genreDescription) genreDescription.innerHTML = genreData.description;
-        
-        // Обновляем заголовки секций
-        const discussionTitle = document.querySelector('.discussion-section h2');
-        const battlesTitle = document.querySelector('.battles-section h2');
-        
-        if (discussionTitle) discussionTitle.textContent = `Обсуждение ${genreData.title.toLowerCase()}`;
-        if (battlesTitle) battlesTitle.textContent = `Музыкальные батлы по ${genreData.title.toLowerCase()}`;
-        
-        // Меню
-        const menuToggle = document.getElementById('menuToggle');
-        const navMenu = document.querySelector('.nav-menu');
-        
-        if (menuToggle && navMenu) {
-            menuToggle.addEventListener('click', function() {
-                navMenu.classList.toggle('active');
+        document.addEventListener('DOMContentLoaded', function() {
+            // Меню
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            // Загружаем сохраненные данные
+            loadSavedData();
+            
+            // Плавная прокрутка к обсуждениям
+            window.scrollToDiscussion = function() {
+                const discussionSection = document.getElementById('discussionSection');
+                if (discussionSection) {
+                    discussionSection.scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            };
+            
+            // Кнопка правил батлов
+            const rulesBtn = document.getElementById('showBattleRulesBtn');
+            if (rulesBtn) {
+                rulesBtn.addEventListener('click', function() {
+                    showModal('rulesModal');
+                });
+            }
+            
+            // Кнопки присоединения к батлам
+            document.querySelectorAll('.join-battle-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const battleCard = this.closest('.battle-card');
+                    currentBattleId = battleCard.getAttribute('data-battle-id');
+                    currentBattleTitle = battleCard.getAttribute('data-battle-title');
+                    currentBattleDescription = battleCard.querySelector('.battle-info').textContent;
+                    
+                    // Проверяем, участвовал ли уже пользователь в этом батле
+                    const participatedBattles = getParticipatedBattles();
+                    if (participatedBattles.includes(currentBattleId)) {
+                        showNotification('Вы уже участвуете в этом батле!', 'warning');
+                        return;
+                    }
+                    
+                    // Заполняем информацию о батле в модальном окне
+                    document.getElementById('modalBattleTitle').textContent = currentBattleTitle;
+                    document.getElementById('modalBattleDescription').textContent = currentBattleDescription;
+                    
+                    // Показываем модальное окно для предложения трека
+                    showModal('trackModal');
+                });
             });
-        }
-    });
-</script>
+            
+            // Кнопка отправки сообщения в чате
+            const sendMessageBtn = document.getElementById('sendMessageBtn');
+            const chatInput = document.getElementById('chatInput');
+            
+            if (sendMessageBtn && chatInput) {
+                sendMessageBtn.addEventListener('click', function() {
+                    const message = chatInput.value.trim();
+                    if (message) {
+                        // Добавляем сообщение в чат
+                        addChatMessage(message);
+                        
+                        // Очищаем поле ввода
+                        chatInput.value = '';
+                        
+                        // Добавляем монеты
+                        addCoins(3, 'Сообщение в чате');
+                        
+                        // Уведомление
+                        showNotification('💬 Сообщение отправлено! +3 ♫', 'success');
+                    }
+                });
+                
+                // Отправка по Enter
+                chatInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        sendMessageBtn.click();
+                    }
+                });
+            }
+            
+            // Лайки сообщений
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.like-btn')) {
+                    const likeBtn = e.target.closest('.like-btn');
+                    const messageElement = likeBtn.closest('.chat-message');
+                    const messageId = messageElement?.dataset?.messageId;
+                    
+                    if (!likeBtn.classList.contains('liked') && messageId) {
+                        // Обновляем количество лайков
+                        const likeCount = likeBtn.querySelector('.like-count');
+                        const currentLikes = parseInt(likeCount.textContent);
+                        likeCount.textContent = currentLikes + 1;
+                        likeBtn.classList.add('liked');
+                        
+                        // Сохраняем лайк
+                        saveLike(messageId);
+                        
+                        // Добавляем монеты за лайк
+                        addCoins(1, 'Лайк сообщения');
+                        
+                        showNotification('❤️ Вы поставили лайк! +1 ♫', 'success');
+                    }
+                }
+            });
+            
+            // Управление модальными окнами
+            function showModal(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.add('show');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+            
+            function hideModal(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.remove('show');
+                    document.body.style.overflow = 'auto';
+                }
+            }
+            
+            // Закрытие модальных окон
+            document.getElementById('closeRulesModal')?.addEventListener('click', function() {
+                hideModal('rulesModal');
+            });
+            
+            document.getElementById('understandRulesBtn')?.addEventListener('click', function() {
+                hideModal('rulesModal');
+            });
+            
+            document.getElementById('closeTrackModal')?.addEventListener('click', function() {
+                hideModal('trackModal');
+                resetTrackForm();
+            });
+            
+            document.getElementById('cancelTrackBtn')?.addEventListener('click', function() {
+                hideModal('trackModal');
+                resetTrackForm();
+            });
+            
+            // Отправка трека
+            document.getElementById('submitTrackBtn')?.addEventListener('click', function() {
+                const trackName = document.getElementById('trackName').value.trim();
+                const trackArtist = document.getElementById('trackArtist').value.trim();
+                const trackReason = document.getElementById('trackReason').value.trim();
+                
+                if (!trackName || !trackArtist) {
+                    showNotification('Пожалуйста, заполните название трека и исполнителя', 'warning');
+                    return;
+                }
+                
+                // Закрываем модальное окно
+                hideModal('trackModal');
+                
+                // Находим батл и обновляем его
+                const battleCard = document.querySelector(`[data-battle-id="${currentBattleId}"]`);
+                if (battleCard) {
+                    // Обновляем количество участников
+                    const participantsSpan = battleCard.querySelector('.detail:first-child span');
+                    const currentParticipants = parseInt(participantsSpan.textContent);
+                    participantsSpan.textContent = (currentParticipants + 1) + ' участников';
+                    
+                    // Делаем кнопку неактивной
+                    const joinBtn = battleCard.querySelector('.join-battle-btn');
+                    joinBtn.innerHTML = '<i class="fas fa-check"></i> Вы участвуете';
+                    joinBtn.classList.add('joined');
+                    joinBtn.disabled = true;
+                    
+                    // Сохраняем участие в батле
+                    saveBattleParticipation(currentBattleId);
+                    
+                    // Добавляем монеты за участие
+                    addCoins(10, 'Участие в батле');
+                    
+                    // Показываем успешное сообщение
+                    showSuccessMessage(currentBattleTitle, trackName, trackArtist);
+                }
+                
+                // Очищаем форму
+                resetTrackForm();
+            });
+            
+            // Закрытие модальных окон при клике вне их
+            document.querySelectorAll('.melodymap-modal').forEach(modal => {
+                modal.addEventListener('click', function(event) {
+                    if (event.target === modal) {
+                        hideModal(modal.id);
+                        if (modal.id === 'trackModal') {
+                            resetTrackForm();
+                        }
+                    }
+                });
+            });
+            
+            // Функция очистки формы трека
+            function resetTrackForm() {
+                document.getElementById('trackName').value = '';
+                document.getElementById('trackArtist').value = '';
+                document.getElementById('trackReason').value = '';
+            }
+            
+            // ===== ФУНКЦИИ ДЛЯ РАБОТЫ С LOCALSTORAGE =====
+            
+            // Загрузка сохраненных данных
+            function loadSavedData() {
+                // Загружаем монеты
+                const savedCoins = localStorage.getItem(STORAGE_KEYS.COINS);
+                const coins = savedCoins ? parseInt(savedCoins) : 0;
+                updateCoinsDisplay(coins);
+                
+                // Загружаем чат
+                loadChatMessages();
+                
+                // Загружаем информацию об участии в батлах
+                loadParticipatedBattles();
+            }
+            
+            // Обновление отображения монет
+            function updateCoinsDisplay(coins) {
+                const balanceElement = document.getElementById('currencyBalance');
+                if (balanceElement) {
+                    balanceElement.textContent = coins + ' ♫';
+                }
+                // Сохраняем в localStorage
+                localStorage.setItem(STORAGE_KEYS.COINS, coins.toString());
+            }
+            
+            // Добавление монет
+            function addCoins(amount, reason) {
+                const savedCoins = localStorage.getItem(STORAGE_KEYS.COINS);
+                const currentCoins = savedCoins ? parseInt(savedCoins) : 0;
+                const newCoins = currentCoins + amount;
+                
+                updateCoinsDisplay(newCoins);
+                console.log(`Добавлено ${amount} ♫ за: ${reason}`);
+            }
+            
+            // Загрузка сообщений чата
+            function loadChatMessages() {
+                const chatMessages = document.getElementById('chatMessages');
+                if (!chatMessages) return;
+                
+                // Пробуем загрузить сохраненные сообщения
+                let messages = [];
+                try {
+                    const savedChat = localStorage.getItem(STORAGE_KEYS.CHAT);
+                    if (savedChat) {
+                        messages = JSON.parse(savedChat);
+                    }
+                } catch (error) {
+                    console.error('Ошибка загрузки чата:', error);
+                }
+                
+                // Если сообщений нет, используем начальные
+                if (messages.length === 0) {
+                    messages = [...INITIAL_MESSAGES];
+                    // Сохраняем начальные сообщения
+                    saveChatMessages(messages);
+                }
+                
+                // Отображаем сообщения
+                chatMessages.innerHTML = messages.map(msg => createMessageElement(msg)).join('');
+                
+                // Прокручиваем вниз
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            // Сохранение сообщений чата
+            function saveChatMessages(messages) {
+                try {
+                    localStorage.setItem(STORAGE_KEYS.CHAT, JSON.stringify(messages));
+                } catch (error) {
+                    console.error('Ошибка сохранения чата:', error);
+                }
+            }
+            
+            // Добавление нового сообщения
+            function addChatMessage(text) {
+                const chatMessages = document.getElementById('chatMessages');
+                if (!chatMessages) return;
+                
+                // Загружаем текущие сообщения
+                let messages = [];
+                try {
+                    const savedChat = localStorage.getItem(STORAGE_KEYS.CHAT);
+                    if (savedChat) {
+                        messages = JSON.parse(savedChat);
+                    } else {
+                        messages = [...INITIAL_MESSAGES];
+                    }
+                } catch (error) {
+                    console.error('Ошибка загрузки чата:', error);
+                    messages = [...INITIAL_MESSAGES];
+                }
+                
+                // Создаем новое сообщение
+                const newMessage = {
+                    id: Date.now(), // Используем timestamp как ID
+                    userId: 'user_' + Math.random().toString(36).substr(2, 9),
+                    username: 'Вы',
+                    message: text,
+                    timestamp: new Date().toLocaleTimeString([], { 
+                        hour: '2-digit', 
+                        minute: '2-digit' 
+                    }),
+                    likes: 0
+                };
+                
+                // Добавляем новое сообщение
+                messages.push(newMessage);
+                
+                // Сохраняем обновленный чат
+                saveChatMessages(messages);
+                
+                // Добавляем сообщение в DOM
+                chatMessages.innerHTML += createMessageElement(newMessage);
+                
+                // Прокручиваем вниз
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            // Создание элемента сообщения
+            function createMessageElement(message) {
+                const isLiked = checkIfMessageLiked(message.id);
+                
+                return `
+                    <div class="chat-message" data-message-id="${message.id}">
+                        <div class="message-header">
+                            <span class="message-user">${message.username}</span>
+                            <span class="message-time">${message.timestamp}</span>
+                        </div>
+                        <div class="message-content">${message.message}</div>
+                        <div class="message-actions">
+                            <button class="like-btn ${isLiked ? 'liked' : ''}">
+                                <i class="fas fa-heart"></i>
+                                <span class="like-count">${message.likes}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Сохранение лайка
+            function saveLike(messageId) {
+                try {
+                    // Загружаем текущие сообщения
+                    const savedChat = localStorage.getItem(STORAGE_KEYS.CHAT);
+                    if (savedChat) {
+                        let messages = JSON.parse(savedChat);
+                        
+                        // Находим сообщение и увеличиваем счетчик лайков
+                        messages = messages.map(msg => {
+                            if (msg.id === parseInt(messageId)) {
+                                return { ...msg, likes: msg.likes + 1 };
+                            }
+                            return msg;
+                        });
+                        
+                        // Сохраняем обновленные сообщения
+                        saveChatMessages(messages);
+                        
+                        // Сохраняем информацию о том, что пользователь лайкнул это сообщение
+                        const likedMessagesKey = `${STORAGE_KEYS.CHAT}_likes`;
+                        let likedMessages = JSON.parse(localStorage.getItem(likedMessagesKey) || '[]');
+                        if (!likedMessages.includes(messageId)) {
+                            likedMessages.push(messageId);
+                            localStorage.setItem(likedMessagesKey, JSON.stringify(likedMessages));
+                        }
+                    }
+                } catch (error) {
+                    console.error('Ошибка сохранения лайка:', error);
+                }
+            }
+            
+            // Проверка, лайкнул ли пользователь сообщение
+            function checkIfMessageLiked(messageId) {
+                try {
+                    const likedMessagesKey = `${STORAGE_KEYS.CHAT}_likes`;
+                    const likedMessages = JSON.parse(localStorage.getItem(likedMessagesKey) || '[]');
+                    return likedMessages.includes(messageId.toString());
+                } catch (error) {
+                    return false;
+                }
+            }
+            
+            // Сохранение участия в батлах
+            function saveBattleParticipation(battleId) {
+                try {
+                    let participatedBattles = getParticipatedBattles();
+                    if (!participatedBattles.includes(battleId)) {
+                        participatedBattles.push(battleId);
+                        localStorage.setItem(STORAGE_KEYS.PARTICIPATED_BATTLES, JSON.stringify(participatedBattles));
+                    }
+                } catch (error) {
+                    console.error('Ошибка сохранения участия в батле:', error);
+                }
+            }
+            
+            // Получение списка батлов, в которых участвовал пользователь
+            function getParticipatedBattles() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEYS.PARTICIPATED_BATTLES);
+                    return saved ? JSON.parse(saved) : [];
+                } catch (error) {
+                    return [];
+                }
+            }
+            
+            // Загрузка информации об участии в батлах
+            function loadParticipatedBattles() {
+                const participatedBattles = getParticipatedBattles();
+                
+                // Обновляем кнопки батлов
+                document.querySelectorAll('.battle-card').forEach(card => {
+                    const battleId = card.getAttribute('data-battle-id');
+                    if (participatedBattles.includes(battleId)) {
+                        const joinBtn = card.querySelector('.join-battle-btn');
+                        if (joinBtn) {
+                            joinBtn.innerHTML = '<i class="fas fa-check"></i> Вы участвуете';
+                            joinBtn.classList.add('joined');
+                            joinBtn.disabled = true;
+                        }
+                    }
+                });
+            }
+            
+            // Функция показа успешного сообщения
+            function showSuccessMessage(battleTitle, trackName, artist) {
+                const notification = document.createElement('div');
+                notification.className = 'melodymap-notification success';
+                notification.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <strong>🎵 Трек успешно добавлен!</strong>
+                        <div style="margin-top: 5px; font-size: 0.9em; opacity: 0.9;">
+                            "${trackName}" - ${artist}
+                        </div>
+                        <div style="margin-top: 3px; font-size: 0.85em; opacity: 0.8;">
+                            🏆 Вы получаете 10 ♫ за участие!
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Анимация появления
+                setTimeout(() => {
+                    notification.classList.add('show');
+                }, 10);
+                
+                // Удаление через 5 секунд
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 300);
+                }, 5000);
+            }
+            
+            // Функция показа уведомлений
+            function showNotification(message, type = 'success') {
+                const notification = document.createElement('div');
+                notification.className = `melodymap-notification ${type}`;
+                notification.innerHTML = `
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Анимация появления
+                setTimeout(() => {
+                    notification.classList.add('show');
+                }, 10);
+                
+                // Удаление через 3 секунды
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 300);
+                }, 3000);
+            }
+            
+            // Простые функции для кнопок (чтобы не было ошибок)
+            window.showShop = function() {
+                const shopSection = document.getElementById('shopSection');
+                const battlesSection = document.querySelector('.battles-section');
+                const discussionSection = document.querySelector('.discussion-section');
+                
+                if (shopSection) shopSection.style.display = 'block';
+                if (battlesSection) battlesSection.style.display = 'none';
+                if (discussionSection) discussionSection.style.display = 'none';
+                
+                // Прокрутка к магазину
+                if (shopSection) {
+                    shopSection.scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            };
+            
+            window.showAchievements = function() {
+                const coins = localStorage.getItem(STORAGE_KEYS.COINS) || 0;
+                const participatedBattles = getParticipatedBattles().length;
+                
+                showNotification(`🎖️ Ваши достижения: ${participatedBattles} батлов | 💰 Баланс: ${coins} ♫`, 'info');
+            };
+            
+            // Добавляем дополнительные CSS
+            const additionalStyle = document.createElement('style');
+            additionalStyle.textContent = `
+                .coin {
+                    color: #FFD166;
+                    font-weight: bold;
+                }
+                
+                .battle-info-card {
+                    background: rgba(86, 128, 233, 0.1);
+                    padding: 20px;
+                    border-radius: 12px;
+                    margin-bottom: 25px;
+                    border-left: 4px solid #5680E9;
+                }
+                
+                .battle-info-card h3 {
+                    color: #fff;
+                    margin: 0 0 10px 0;
+                    font-size: 1.3rem;
+                }
+                
+                .battle-info-card p {
+                    color: #aaa;
+                    margin: 0;
+                    line-height: 1.5;
+                }
+                
+                /* Стили для скроллбара в модальных окнах */
+                .melodymap-modal-content::-webkit-scrollbar {
+                    width: 8px;
+                }
+                
+                .melodymap-modal-content::-webkit-scrollbar-track {
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 4px;
+                }
+                
+                .melodymap-modal-content::-webkit-scrollbar-thumb {
+                    background: rgba(86, 128, 233, 0.5);
+                    border-radius: 4px;
+                }
+                
+                .melodymap-modal-content::-webkit-scrollbar-thumb:hover {
+                    background: rgba(86, 128, 233, 0.7);
+                }
+            `;
+            document.head.appendChild(additionalStyle);
+        });
+    </script>
 </body>
 </html>
